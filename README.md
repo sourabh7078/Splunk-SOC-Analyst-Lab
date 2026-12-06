@@ -76,6 +76,16 @@ The project simulates a multi-platform SOC environment using Windows, Ubuntu Ser
 - Compared authentication activity across platforms.
 - Investigated failed logon activity and source IP information.
 
+### Day 08 – Windows Universal Forwarder Configuration and Verification
+- Verified Splunk Universal Forwarder 10.6.2.5 on Windows 11 and Windows Server 2025.
+- Checked the `SplunkForwarder` service status and active forwarding destination.
+- Reviewed `inputs.conf` for Windows Security, System, and Application Event Logs.
+- Reviewed `outputs.conf` and confirmed forwarding to Splunk Enterprise at `192.168.170.135:9997`.
+- Tested TCP connectivity to the Splunk receiving port 9997.
+- Verified Windows Server 2025 Security and System event ingestion in Splunk.
+- Practiced SPL event ID extraction and event count analysis.
+- Reviewed Event IDs 4799, 7036, and 1014 without treating individual events as proof of malicious activity.
+
 ## Repository Structure
 
 ```text
@@ -87,8 +97,10 @@ Splunk-SOC-Analyst-Lab/
 ├── Day-04/
 ├── Day-05/
 ├── Day-06/
-│   └── Day-06-Splunk-Configuration-Inspection.md
 ├── Day-07/
+├── Day-08/
+│   ├── Day-08-Universal-Forwarder-Windows.md
+│   └── Screenshot*.png
 ├── Documentation/
 ├── Screenshots/
 └── README.md
@@ -108,17 +120,19 @@ Each daily folder contains practical evidence and its documentation where availa
 - VMware Workstation Pro
 - Linux systemd journal
 - Windows Event Logs
+- PowerShell
 
 ## Key Learning Outcomes
 
 - SIEM installation and administration
-- Universal Forwarder deployment
+- Universal Forwarder deployment and verification
 - Multi-source log ingestion
 - Splunk configuration management
 - Configuration troubleshooting using btool
 - Windows and Linux event analysis
 - Authentication monitoring
 - SPL-based security investigations
+- Basic Windows endpoint log investigation
 
 ## Project Status
 
@@ -131,9 +145,10 @@ Each daily folder contains practical evidence and its documentation where availa
 | Day 05 | Completed |
 | Day 06 | Completed |
 | Day 07 | Completed |
-| Day 08–30 | Planned |
+| Day 08 | Completed |
+| Day 09–30 | Planned |
 
-**Current Progress: 7/30 Days**
+**Current Progress: 8/30 Days (26.7%)**
 
 ---
 
