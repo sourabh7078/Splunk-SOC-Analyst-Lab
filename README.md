@@ -103,6 +103,20 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Restored the correct receiver `192.168.170.135:9997`.
 - Confirmed successful forwarding recovery.
 
+### Day 10 – Splunk Monitoring, Backup and Maintenance
+- Enabled and reviewed Forwarder Monitoring in Splunk Monitoring Console.
+- Monitored Universal Forwarder connectivity and outgoing data rate.
+- Reviewed Splunk License Usage and ingestion statistics.
+- Created Splunk configuration backup and verified archive integrity using SHA256.
+- Checked Splunk Enterprise service status and running processes.
+- Reviewed Ubuntu disk usage, memory utilization, CPU load, and system uptime.
+- Investigated HEC-related log messages and verified HEC was disabled.
+- Reviewed multi-host event ingestion using SPL.
+- Troubleshot Kali Linux journal log collection.
+- Verified recent Kali events and active forwarding connection to Splunk Receiver on port 9997.
+
+**Key Learning:** SIEM monitoring, backup verification, system health checks, and forwarder troubleshooting are essential for reliable SOC operations.
+
 **Key Learning:** Deployment Server manages forwarder configurations and deployment apps, while the Receiver accepts forwarded event data.
 
 ## Repository Structure
@@ -119,6 +133,7 @@ Splunk-SOC-Analyst-Lab/
 ├── Day-07/
 ├── Day-08/
 ├── Day-09/
+├── Day-10/
 │   ├── README.md
 │   └── Screenshot*.png
 │
@@ -173,7 +188,12 @@ Each daily folder contains practical documentation and screenshot evidence of th
 | Day 07 | Field Extraction and Authentication Analysis | Completed |
 | Day 08 | Universal Forwarder Configuration | Completed |
 | Day 09 | Deployment Server and Forwarder Management | Completed |
+| Day 10 | Monitoring, Backup and Maintenance | Completed |
+| Day 11–30 | Upcoming SOC Lab Exercises | Planned |
+
+**Current Progress: 10/30 Days (33.3%)**
 | Day 10–30 | Upcoming SOC Lab Exercises | Planned |
+
 
 **Current Progress: 9/30 Days (30%)**
 
