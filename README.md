@@ -24,11 +24,11 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 |---|---|
 | Splunk Enterprise | 10.6.2.5 |
 | Splunk Universal Forwarder | 10.6.2.5 |
-| Splunk Server IP | `192.168.170.135` |
-| Splunk Web | `http://192.168.170.135:8000` |
-| Management / Deployment Port | `8089` |
-| Receiving Port | `9997` |
-| Main Index | `soc_lab` |
+| Splunk Server IP | 192.168.170.135 |
+| Splunk Web | http://192.168.170.135:8000 |
+| Management / Deployment Port | 8089 |
+| Receiving Port | 9997 |
+| Main Index | soc_lab |
 
 ## Daily Lab Progress
 
@@ -59,16 +59,16 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 
 ### Day 05 – Splunk Configuration Files and Precedence
 - Explored Splunk configuration directories.
-- Studied `inputs.conf`, `outputs.conf`, `props.conf`, `transforms.conf`, `server.conf`, and `indexes.conf`.
+- Studied inputs.conf, outputs.conf, props.conf, transforms.conf, server.conf, and indexes.conf.
 - Learned configuration precedence.
-- Practiced configuration inspection using `btool`.
+- Practiced configuration inspection using btool.
 - Created configuration backups.
 
 ### Day 06 – Splunk Configuration Inspection
 - Verified Splunk TCP receiving port 9997.
-- Inspected the `splunktcp://9997` input stanza.
-- Used `btool --debug` to identify configuration sources.
-- Inspected `props.conf` settings.
+- Inspected the splunktcp://9997 input stanza.
+- Used btool --debug to identify configuration sources.
+- Inspected props.conf settings.
 - Practiced Splunk configuration validation.
 
 ### Day 07 – Field Extraction and Authentication Analysis
@@ -80,9 +80,9 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 
 ### Day 08 – Windows Universal Forwarder Configuration and Verification
 - Verified Splunk Universal Forwarder 10.6.2.5 on Windows 11 and Windows Server 2025.
-- Checked the `SplunkForwarder` service status and active forwarding destination.
-- Reviewed `inputs.conf` for Windows Security, System, and Application Event Logs.
-- Reviewed `outputs.conf` and confirmed forwarding to Splunk Enterprise at `192.168.170.135:9997`.
+- Checked the SplunkForwarder service status and active forwarding destination.
+- Reviewed inputs.conf for Windows Security, System, and Application Event Logs.
+- Reviewed outputs.conf and confirmed forwarding to Splunk Enterprise at 192.168.170.135:9997.
 - Tested TCP connectivity to the Splunk receiving port 9997.
 - Verified Windows Server 2025 Security and System event ingestion in Splunk.
 - Practiced SPL event ID extraction and event count analysis.
@@ -92,15 +92,15 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Enabled Splunk Deployment Server on Ubuntu Server.
 - Configured Windows Universal Forwarder to communicate with the Deployment Server on port 8089.
 - Verified deployment client phone-home connectivity.
-- Created Server Class: `Windows_Universal_Forwarders`.
+- Created Server Class: Windows_Universal_Forwarders.
 - Registered Windows 11 Universal Forwarder as a deployment client.
-- Created a deployment application: `Day09_Windows_App`.
+- Created a deployment application: Day09_Windows_App.
 - Successfully deployed the application to the Windows Universal Forwarder.
-- Inspected `outputs.conf` and used `btool` to verify effective receiver configuration.
+- Inspected outputs.conf and used btool to verify effective receiver configuration.
 - Created a backup of the original receiver configuration.
 - Simulated an incorrect receiver destination using port 9998.
 - Verified the incorrect receiver became inactive.
-- Restored the correct receiver `192.168.170.135:9997`.
+- Restored the correct receiver 192.168.170.135:9997.
 - Confirmed successful forwarding recovery.
 
 ### Day 10 – Splunk Monitoring, Backup and Maintenance
@@ -115,9 +115,15 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Troubleshot Kali Linux journal log collection.
 - Verified recent Kali events and active forwarding connection to Splunk Receiver on port 9997.
 
-**Key Learning:** SIEM monitoring, backup verification, system health checks, and forwarder troubleshooting are essential for reliable SOC operations.
-
-**Key Learning:** Deployment Server manages forwarder configurations and deployment apps, while the Receiver accepts forwarded event data.
+### Day 11 – Windows Event Onboarding and Logon Monitoring
+- Verified Windows Security and System event ingestion from Windows 11 and Windows Server 2025.
+- Analyzed Windows authentication events using Event IDs 4624 (Successful Logon) and 4625 (Failed Logon).
+- Reviewed logon audit policy using auditpol.
+- Investigated authentication activity across both Windows endpoints.
+- Performed a controlled failed-logon test on Windows 11.
+- Generated and verified two fresh Event ID 4625 events in Windows Security logs and Splunk.
+- Created SPL searches for Security events, System events, login monitoring, and failed-logon investigation.
+- Documented investigation results and captured lab screenshots.
 
 ## Repository Structure
 
@@ -134,8 +140,14 @@ Splunk-SOC-Analyst-Lab/
 ├── Day-08/
 ├── Day-09/
 ├── Day-10/
+├── Day-11/
 │   ├── README.md
-│   └── Screenshot*.png
+│   ├── SPL/
+│   │   ├── security_events.spl
+│   │   ├── system_events.spl
+│   │   ├── login_monitoring.spl
+│   │   └── failed_logon_investigation.spl
+│   └── Screenshots/
 │
 ├── Documentation/
 ├── Screenshots/
@@ -166,14 +178,15 @@ Each daily folder contains practical documentation and screenshot evidence of th
 - Universal Forwarder deployment and verification
 - Multi-source log ingestion
 - Splunk configuration management and precedence
-- Configuration troubleshooting using `btool`
+- Configuration troubleshooting using btool
 - Windows and Linux event analysis
-- Authentication monitoring
+- Authentication and failed-logon monitoring
 - SPL-based security investigations
 - Deployment Server and Server Class management
 - Deployment app creation and distribution
 - Forwarder connectivity troubleshooting
 - Receiver failure simulation and recovery
+- Backup verification and system health monitoring
 
 ## Project Status
 
@@ -189,13 +202,10 @@ Each daily folder contains practical documentation and screenshot evidence of th
 | Day 08 | Universal Forwarder Configuration | Completed |
 | Day 09 | Deployment Server and Forwarder Management | Completed |
 | Day 10 | Monitoring, Backup and Maintenance | Completed |
-| Day 11–30 | Upcoming SOC Lab Exercises | Planned |
+| Day 11 | Windows Event Onboarding and Logon Monitoring | Completed |
+| Day 12–30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 10/30 Days (33.3%)**
-| Day 10–30 | Upcoming SOC Lab Exercises | Planned |
-
-
-**Current Progress: 9/30 Days (30%)**
+**Current Progress: 11/30 Days (36.7%)**
 
 ## Author
 
@@ -203,9 +213,11 @@ Each daily folder contains practical documentation and screenshot evidence of th
 
 Cyber Security Analyst | SOC Analyst | VAPT
 
-- GitHub: https://github.com/sourabh7078
-- Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
+GitHub: https://github.com/sourabh7078
 
----
+Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
 
-*This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.*
+This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.
+'@ | Set-Content -Encoding UTF8 ".\README.md"
+
+Write-Host "README updated successfully" -ForegroundColor Green
