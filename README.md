@@ -218,6 +218,3 @@ GitHub: https://github.com/sourabh7078
 Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
 
 This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.
-'@ | Set-Content -Encoding UTF8 ".\README.md"
-
-Write-Host "README updated successfully" -ForegroundColor Green
