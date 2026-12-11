@@ -1,0 +1,4 @@
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| search EventCode=4624 OR EventCode=4625
+| stats count by host EventCode

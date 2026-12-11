@@ -1,0 +1,8 @@
+index=soc_lab sourcetype="XmlWinEventLog:Security" earliest=-7d
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| search EventCode=4625
+| rex field=_raw "<Data Name='TargetUserName'>(?<TargetUserName>.*?)</Data>"
+| rex field=_raw "<Data Name='IpAddress'>(?<IpAddress>.*?)</Data>"
+| rex field=_raw "<Data Name='LogonType'>(?<LogonType>.*?)</Data>"
+| table _time host EventCode TargetUserName IpAddress LogonType
+| sort -_time

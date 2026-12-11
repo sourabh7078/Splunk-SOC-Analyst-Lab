@@ -1,0 +1,2 @@
+index=soc_lab sourcetype="XmlWinEventLog:System"
+| stats count by host source sourcetype
