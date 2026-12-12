@@ -237,23 +237,5 @@ GitHub: https://github.com/sourabh7078
 Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
 
 This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.
-### Day 12 – Linux Log Onboarding
-- Configured Linux log collection from Kali Linux.
-- Forwarded Linux system and authentication logs to Splunk.
-- Verified Linux event ingestion in the `soc_lab` index.
-- Analyzed SSH authentication activity using SPL.
-- Validated Linux host, source, sourcetype, and event counts.
-- Documented Linux log onboarding and captured evidence.
-
-### Day 13 – Sysmon Onboarding and Monitoring
-- Installed and configured Sysmon 15.22 on Windows 11.
-- Created a custom Sysmon XML configuration (schema 4.91).
-- Enabled network connection and targeted registry monitoring.
-- Configured Splunk Universal Forwarder to collect Sysmon Operational events.
-- Verified Sysmon event ingestion in Splunk.
-- Created SPL searches for process creation, network connections, registry activity, event distribution, and ingestion validation.
-- Investigated Event ID 255 queue-overflow diagnostics and tuned the Sysmon configuration.
-- Observed zero Event ID 255 events during the post-change 30-minute validation window.
-- Captured 10 screenshots and documented configuration and investigation evidence.
 
 
