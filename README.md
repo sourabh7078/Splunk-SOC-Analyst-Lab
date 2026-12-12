@@ -158,12 +158,10 @@ Splunk-SOC-Analyst-Lab/
 ├── Day-09/
 ├── Day-10/
 ├── Day-11/
+├── Day-12/
+├── Day-13/
 │   ├── README.md
 │   ├── SPL/
-│   │   ├── security_events.spl
-│   │   ├── system_events.spl
-│   │   ├── login_monitoring.spl
-│   │   └── failed_logon_investigation.spl
 │   └── Screenshots/
 │
 ├── Documentation/
