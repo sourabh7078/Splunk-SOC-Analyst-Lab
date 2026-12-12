@@ -1,0 +1,6 @@
+﻿index=soc_lab host="DESKTOP-BK0PE44"
+sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+earliest=-30m
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| search EventCode=255
+| stats count as Queue_Overflow_Events

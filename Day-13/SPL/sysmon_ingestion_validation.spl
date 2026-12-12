@@ -1,0 +1,4 @@
+﻿index=soc_lab host="DESKTOP-BK0PE44"
+sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+earliest=-24h
+| stats count by host sourcetype

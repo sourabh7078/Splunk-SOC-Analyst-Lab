@@ -1,0 +1,15 @@
+﻿<Sysmon schemaversion="4.91">
+  <EventFiltering>
+
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="begin with">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</TargetObject>
+      <TargetObject condition="begin with">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</TargetObject>
+      <TargetObject condition="begin with">HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run</TargetObject>
+      <TargetObject condition="begin with">HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\RunOnce</TargetObject>
+      <TargetObject condition="begin with">HKLM\SYSTEM\CurrentControlSet\Services</TargetObject>
+    </RegistryEvent>
+
+    <NetworkConnect onmatch="exclude" />
+
+  </EventFiltering>
+</Sysmon>

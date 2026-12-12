@@ -1,0 +1,6 @@
+﻿index=soc_lab host="DESKTOP-BK0PE44"
+sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+earliest=-15m
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| stats count by EventCode
+| sort -count
