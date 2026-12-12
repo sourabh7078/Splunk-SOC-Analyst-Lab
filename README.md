@@ -1,4 +1,4 @@
-# Splunk SOC Analyst Home Lab
+﻿# Splunk SOC Analyst Home Lab
 
 ## Project Overview
 
