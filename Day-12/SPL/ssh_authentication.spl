@@ -1,0 +1,4 @@
+index=soc_lab host=kali earliest=-30m
+("Accepted password" OR "Accepted publickey")
+| table _time host source sourcetype _raw
+| sort -_time

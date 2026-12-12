@@ -1,0 +1,3 @@
+index=soc_lab host=kali earliest=-30m "COMMAND="
+| table _time host source _raw
+| sort -_time

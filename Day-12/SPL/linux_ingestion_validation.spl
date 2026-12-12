@@ -1,0 +1,2 @@
+index=soc_lab host=kali earliest=-24h
+| stats count by host source sourcetype
