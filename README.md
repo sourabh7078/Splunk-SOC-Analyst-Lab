@@ -128,10 +128,11 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 ### Day 12 – Linux Log Onboarding
 - Configured Linux log collection from Kali Linux.
 - Forwarded Linux system and authentication logs to Splunk.
-- Verified Linux event ingestion in the `soc_lab` index.
+- Verified Linux event ingestion in the soc_lab index.
 - Analyzed SSH authentication activity using SPL.
 - Validated Linux host, source, sourcetype, and event counts.
 - Documented Linux log onboarding and captured evidence.
+
 ### Day 13 – Sysmon Onboarding and Monitoring
 - Installed and configured Sysmon 15.22 on Windows 11.
 - Created a custom Sysmon XML configuration (schema 4.91).
@@ -141,7 +142,22 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Created SPL searches for process creation, network connections, registry activity, event distribution, and ingestion validation.
 - Investigated Event ID 255 queue-overflow diagnostics and tuned the Sysmon configuration.
 - Observed zero Event ID 255 events during the post-change 30-minute validation window.
-- Captured 10 screenshots and documented configuration and investigation evidence.
+- Captured screenshots and documented configuration and investigation evidence.
+
+### Day 14 – PowerShell Script Block Logging and SOC Detection
+- Configured Windows PowerShell Operational event collection through Splunk Universal Forwarder.
+- Verified PowerShell Operational log ingestion into the `soc_lab` index.
+- Analyzed PowerShell Event ID 4104 (Script Block Logging).
+- Extracted and reviewed ScriptBlockText using SPL.
+- Investigated PowerShell command execution activity.
+- Performed suspicious keyword hunting for DownloadString, Invoke-Expression, EncodedCommand, FromBase64String, and Start-BitsTransfer.
+- Executed a controlled detection test using `Write-Output "Day14-SOC-Detection-Test"`.
+- Successfully located the controlled test event in Splunk.
+- Created SPL searches for event distribution, Script Block analysis, suspicious keyword hunting, and controlled detection validation.
+- Documented findings, configuration, and 30 evidence screenshots.
+
+**Day-14 observation:** The selected suspicious keyword search returned zero matching events in the tested search window. This result does not establish that the endpoint is malware-free.
+
 ## Repository Structure
 
 ```text
@@ -164,12 +180,23 @@ Splunk-SOC-Analyst-Lab/
 │   ├── SPL/
 │   └── Screenshots/
 │
+├── Day-14/
+│   ├── README.md
+│   ├── Config/
+│   │   └── powershell-inputs.conf
+│   ├── SPL/
+│   │   ├── powershell_event_distribution.spl
+│   │   ├── powershell_scriptblock_analysis.spl
+│   │   ├── powershell_suspicious_keyword_hunting.spl
+│   │   └── powershell_controlled_detection_test.spl
+│   └── Evidence/
+│
 ├── Documentation/
 ├── Screenshots/
 └── README.md
 ```
 
-Each daily folder contains practical documentation and screenshot evidence of the lab exercises.
+Each daily folder contains practical documentation, configuration files, SPL queries, and screenshot evidence of the lab exercises where applicable.
 
 ## Tools and Technologies
 
@@ -185,6 +212,7 @@ Each daily folder contains practical documentation and screenshot evidence of th
 - Linux systemd journal
 - Windows Event Logs
 - PowerShell
+- Sysmon
 - Git and GitHub
 
 ## Key Learning Outcomes
@@ -202,6 +230,10 @@ Each daily folder contains practical documentation and screenshot evidence of th
 - Forwarder connectivity troubleshooting
 - Receiver failure simulation and recovery
 - Backup verification and system health monitoring
+- Sysmon onboarding and endpoint activity monitoring
+- PowerShell Script Block Logging and Event ID 4104 analysis
+- Suspicious PowerShell keyword hunting
+- Controlled SOC detection testing
 
 ## Project Status
 
@@ -220,9 +252,10 @@ Each daily folder contains practical documentation and screenshot evidence of th
 | Day 11 | Windows Event Onboarding and Logon Monitoring | Completed |
 | Day 12 | Linux Log Onboarding | Completed |
 | Day 13 | Sysmon Onboarding and Monitoring | Completed |
-| Day 14–30 | Upcoming SOC Lab Exercises | Planned |
+| Day 14 | PowerShell Script Block Logging and SOC Detection | Completed |
+| Day 15–30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 13/30 Days (43.3%)**
+**Current Progress: 14/30 Days (46.7%)**
 
 ## Author
 
@@ -236,4 +269,6 @@ Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
 
 This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.
 
+## About
 
+30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | Threat Detection
