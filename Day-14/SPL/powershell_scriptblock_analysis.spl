@@ -1,0 +1,6 @@
+index=soc_lab host="DESKTOP-BK0PE44"
+source="WinEventLog:Microsoft-Windows-PowerShell/Operational"
+earliest=-24h
+| rex field=_raw "<Data Name='ScriptBlockText'>(?<ScriptBlockText>.*?)</Data>"
+| table _time ScriptBlockText
+| sort -_time

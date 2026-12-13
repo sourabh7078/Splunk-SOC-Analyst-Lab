@@ -1,0 +1,4 @@
+index=soc_lab host="DESKTOP-BK0PE44"
+source="WinEventLog:Microsoft-Windows-PowerShell/Operational"
+"Day14-SOC-Detection-Test"
+| table _time EventCode

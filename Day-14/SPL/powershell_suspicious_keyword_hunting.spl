@@ -1,0 +1,11 @@
+index=soc_lab host="DESKTOP-BK0PE44"
+source="WinEventLog:Microsoft-Windows-PowerShell/Operational"
+| rex field=_raw "<Data Name='ScriptBlockText'>(?<ScriptBlockText>.*?)</Data>"
+| eval ScriptBlockText=lower(ScriptBlockText)
+| where like(ScriptBlockText,"%downloadstring%")
+ OR like(ScriptBlockText,"%invoke-expression%")
+ OR like(ScriptBlockText,"%encodedcommand%")
+ OR like(ScriptBlockText,"%frombase64string%")
+ OR like(ScriptBlockText,"%start-bitstransfer%")
+| table _time ScriptBlockText
+| sort -_time
