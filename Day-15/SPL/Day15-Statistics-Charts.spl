@@ -1,0 +1,22 @@
+index=soc_lab
+| stats count by host sourcetype
+
+index=soc_lab
+| stats count as total_events dc(host) as unique_hosts dc(sourcetype) as unique_sourcetypes
+
+index=soc_lab
+| stats values(host) as hosts values(sourcetype) as sourcetypes
+
+index=soc_lab
+| top limit=10 host
+
+index=soc_lab
+| rare limit=10 sourcetype
+
+index=soc_lab
+| chart count over host by sourcetype
+
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| search EventCode=4625
+| timechart span=1m count

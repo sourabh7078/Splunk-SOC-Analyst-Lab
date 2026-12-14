@@ -158,6 +158,20 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 
 **Day-14 observation:** The selected suspicious keyword search returned zero matching events in the tested search window. This result does not establish that the endpoint is malware-free.
 
+### Day 15 – SPL Statistics and Charts Practice
+- Practiced SPL statistical commands: `stats`, `top`, and `rare`.
+- Used statistical functions such as `count`, `dc()`, and `values()`.
+- Applied `eval` and `case` for event classification.
+- Created time-based event visualizations using `timechart`.
+- Created host and sourcetype comparison charts using `chart`.
+- Analyzed Windows Security Event ID 4625 (Failed Logon).
+- Extracted account and source IP details using `rex`.
+- Investigated two controlled failed logon attempts for the HACKER account.
+- Verified event counts and host-wise log distribution.
+- Captured screenshots and documented SPL queries and investigation findings.
+
+**Day-15 observation:** Two Event ID 4625 events were identified for the HACKER account on DESKTOP-BK0PE44. The source IP was 127.0.0.1, indicating local logon activity in this test. No external attack or compromise was established.
+
 ## Repository Structure
 
 ```text
@@ -183,13 +197,13 @@ Splunk-SOC-Analyst-Lab/
 ├── Day-14/
 │   ├── README.md
 │   ├── Config/
-│   │   └── powershell-inputs.conf
 │   ├── SPL/
-│   │   ├── powershell_event_distribution.spl
-│   │   ├── powershell_scriptblock_analysis.spl
-│   │   ├── powershell_suspicious_keyword_hunting.spl
-│   │   └── powershell_controlled_detection_test.spl
 │   └── Evidence/
+│
+├── Day-15/
+│   ├── Notes/
+│   ├── Screenshots/
+│   └── SPL/
 │
 ├── Documentation/
 ├── Screenshots/
@@ -253,9 +267,10 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | Day 12 | Linux Log Onboarding | Completed |
 | Day 13 | Sysmon Onboarding and Monitoring | Completed |
 | Day 14 | PowerShell Script Block Logging and SOC Detection | Completed |
-| Day 15–30 | Upcoming SOC Lab Exercises | Planned |
+| Day 15 | SPL Statistics and Charts Practice | Completed |
+| Day 16–30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 14/30 Days (46.7%)**
+**Current Progress: 15/30 Days (50%)**
 
 ## Author
 
