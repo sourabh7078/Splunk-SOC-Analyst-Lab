@@ -1,0 +1,92 @@
+﻿# DAY 16 - Parsing, Field Extraction and CIM
+
+# 01 - Raw Event Inspection
+index=soc_lab
+| head 10
+| table _time host source sourcetype _raw
+
+# 02 - REX Field Extraction
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| rex field=_raw "<Data Name='Image'>(?<ProcessImage>[^<]+)</Data>"
+| rex field=_raw "<Data Name='SourceIp'>(?<SourceIP>[^<]+)</Data>"
+| rex field=_raw "<Data Name='DestinationIp'>(?<DestinationIP>[^<]+)</Data>"
+| rex field=_raw "<Data Name='DestinationPort'>(?<DestinationPort>\d+)</Data>"
+| search EventCode=3
+| table _time host EventCode ProcessImage SourceIP DestinationIP DestinationPort
+| head 20
+
+# 03 - SPATH Field Extraction
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| spath input=_raw path=Event.System.EventID output=EventCode
+| spath input=_raw path=Event.System.Computer output=ComputerName
+| spath input=_raw path=Event.System.Provider{@Name} output=ProviderName
+| spath input=_raw path=Event.System.TimeCreated{@SystemTime} output=EventTimestamp
+| table _time host EventCode ComputerName ProviderName EventTimestamp
+| head 20
+
+# 04 - Field Summary
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| head 1000
+| fieldsummary
+| table field count distinct_count
+| sort field
+
+# 05 - Field Alias Verification
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| table _time host lab_process_image lab_process_path process_path
+| head 20
+
+# 06 - Calculated Field Test
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| eval process_name=mvindex(split(process_path,"\\"),-1)
+| table _time host process_path process_name
+| head 20
+
+# 07 - Permanent Calculated Field
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| table _time host process_path process_name
+| head 20
+
+# 08 - Event Line Breaking
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| head 1000
+| rex field=_raw max_match=0 "(?<xml_event_start><Event\b)"
+| eval xml_event_count=mvcount(xml_event_start)
+| stats count by linecount xml_event_count
+
+# 09 - CIM Data Models
+| rest /servicesNS/-/-/datamodel/model
+| search eai:acl.app="Splunk_SA_CIM"
+| table title eai:acl.app
+| sort title
+
+# 10 - Temporary CIM Network Normalization
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| rex field=_raw "<EventID>(?<EventCode>\d+)</EventID>"
+| search EventCode=3
+| rex field=_raw "<Data Name='SourceIp'>(?<src>[^<]+)</Data>"
+| rex field=_raw "<Data Name='DestinationIp'>(?<dest>[^<]+)</Data>"
+| rex field=_raw "<Data Name='DestinationPort'>(?<dest_port>\d+)</Data>"
+| rex field=_raw "<Data Name='Protocol'>(?<transport>[^<]+)</Data>"
+| table _time host process_name src dest dest_port transport
+| head 20
+
+# 11 - Permanent REPORT Extraction
+index=soc_lab sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| search EventCode=3
+| head 20
+| table _time host EventCode process_name src dest src_port dest_port transport
+
+# 12 - Event Type and Tags
+index=soc_lab eventtype=day16_sysmon_network
+| head 20
+| table _time EventCode eventtype tag tag::eventtype process_name src dest dest_port
+
+# 13 - CIM Network Traffic Data Model
+| tstats summariesonly=false count
+FROM datamodel=Network_Traffic.All_Traffic
+WHERE index=soc_lab
+BY All_Traffic.src All_Traffic.dest All_Traffic.dest_port All_Traffic.transport
+| sort - count
+| head 20

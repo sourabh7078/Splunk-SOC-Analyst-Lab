@@ -287,3 +287,56 @@ This is an ongoing hands-on learning project. New configurations, investigations
 ## About
 
 30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | Threat Detection
+## Day 16 - Parsing, Field Extraction and CIM
+
+**Status: Completed**
+
+### Practical Activities
+
+- Raw XML event and metadata inspection
+- Field extraction using rex and spath
+- Permanent field aliases and calculated fields
+- Event line breaking verification
+- props.conf and transforms.conf configuration
+- Configuration precedence and btool troubleshooting
+- Splunk CIM Add-on installation using CLI
+- Permanent REPORT-based field extraction
+- CIM network field normalization
+- Event types and tags configuration
+- Network Traffic data model validation using tstats
+
+### Practical Results
+
+| Metric | Result |
+|---|---|
+| Event boundary sample | 1,000 events |
+| Available CIM data models | 27 |
+| Permanent extraction rules | 6 |
+| CIM search event count | 13,035 |
+| Final statistics rows | 20 |
+| SPL practice queries | 13 |
+| Configuration files | 4 |
+| Interview questions | 16 |
+| Evidence screenshots | 37 |
+
+### Skills Developed
+
+Splunk Parsing, Regex, XML Field Extraction, CIM,
+Data Normalization, Configuration Management,
+Event Classification, Tags and Data Model Investigation.
+
+### Project Resources
+
+- [SPL Queries](Day-16/SPL/)
+- [Configuration Files](Day-16/Config/)
+- [Result Notes](Day-16/Notes/Day16-Result-Note.md)
+- [Interview Questions](Day-16/Notes/Day16-Interview-QA.md)
+- [Practical Screenshots](Day-16/Screenshots/)
+
+### Limitations
+
+Network Traffic data model validation was successful in
+the current lab search context. Full CIM compliance,
+global sharing, Endpoint mapping and data model
+acceleration were not validated.
+
