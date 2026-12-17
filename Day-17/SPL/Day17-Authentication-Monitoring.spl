@@ -1,0 +1,105 @@
+﻿# DAY 17 - Authentication Monitoring
+# Analyst: Sourabh Kumar Saw
+# Date: 17 December 2026
+# Index: soc_lab
+
+# Query 01 - Log Ingestion Validation
+index=soc_lab
+| stats count by host source sourcetype
+| sort -count
+
+# Query 02 - Event ID Extraction
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| stats count by host AuthEventID
+| sort -count
+
+# Query 03 - Successful Logon Investigation
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| where AuthEventID="4624"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<AuthUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<AuthLogonType>[^<]*)</Data>"
+| table _time host AuthEventID AuthUser SourceIP AuthLogonType
+| sort -_time
+
+# Query 04 - Failed Logon Investigation
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| where AuthEventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<AuthUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<AuthLogonType>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]Status['\"]>(?<FailureStatus>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]SubStatus['\"]>(?<FailureSubStatus>[^<]*)</Data>"
+| table _time host AuthEventID AuthUser SourceIP AuthLogonType FailureStatus FailureSubStatus
+| sort -_time
+
+# Query 05 - Five-Minute Failed Logon Aggregation
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| where AuthEventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<AuthUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<AuthLogonType>[^<]*)</Data>"
+| fillnull value="Unknown" AuthUser SourceIP AuthLogonType
+| bin _time span=5m
+| stats count as FailedAttempts by _time host AuthUser SourceIP AuthLogonType
+| sort -FailedAttempts
+
+# Query 06 - Threshold-Based Detection
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| where AuthEventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<AuthUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<AuthLogonType>[^<]*)</Data>"
+| fillnull value="Unknown" AuthUser SourceIP AuthLogonType
+| bin _time span=5m
+| stats count as FailedAttempts by _time host AuthUser SourceIP AuthLogonType
+| where FailedAttempts>=3
+| eval Severity=case(FailedAttempts>=20,"High",FailedAttempts>=10,"Medium",FailedAttempts>=3,"Low")
+| eval AlertName="Repeated Failed Windows Logons"
+| table _time host AuthUser SourceIP AuthLogonType FailedAttempts Severity AlertName
+| sort -FailedAttempts
+
+# Query 07 - Failed-to-Successful Logon Correlation
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| where AuthEventID="4624" OR AuthEventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<AuthUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<AuthLogonType>[^<]*)</Data>"
+| where isnotnull(AuthUser) AND isnotnull(SourceIP) AND SourceIP!="-" AND isnotnull(AuthLogonType)
+| sort 0 _time
+| streamstats current=t time_window=5m count(eval(AuthEventID="4625")) as FailedAttempts max(eval(if(AuthEventID="4625",_time,null()))) as LastFailure by host AuthUser SourceIP AuthLogonType
+| where AuthEventID="4624" AND FailedAttempts>=3
+| eval SecondsAfterFailure=round(_time-LastFailure,3)
+| eval LastFailure=strftime(LastFailure,"%Y-%m-%d %H:%M:%S")
+| eval Severity="Medium"
+| eval AlertName="Successful Logon After Repeated Failures"
+| table _time host AuthUser SourceIP AuthLogonType FailedAttempts LastFailure SecondsAfterFailure Severity AlertName
+
+# Query 08 - Logon Type Classification
+index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<AuthEventID>[0-9]+)</EventID>"
+| where AuthEventID="4624" OR AuthEventID="4625"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<AuthLogonType>[^<]*)</Data>"
+| eval LogonContext=case(
+    AuthLogonType="2","Interactive",
+    AuthLogonType="3","Network",
+    AuthLogonType="4","Batch",
+    AuthLogonType="5","Service",
+    AuthLogonType="7","Unlock",
+    AuthLogonType="8","NetworkCleartext",
+    AuthLogonType="9","NewCredentials",
+    AuthLogonType="10","RemoteInteractive",
+    AuthLogonType="11","CachedInteractive",
+    AuthLogonType="12","CachedRemoteInteractive",
+    AuthLogonType="13","CachedUnlock",
+    true(),"Other/Unknown")
+| stats count(eval(AuthEventID="4624")) as SuccessfulLogons count(eval(AuthEventID="4625")) as FailedLogons by host LogonContext
+| eval TotalLogons=SuccessfulLogons+FailedLogons
+| eval FailureRate=round((FailedLogons/TotalLogons)*100,2)
+| sort -TotalLogons
