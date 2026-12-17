@@ -1,6 +1,6 @@
 # Splunk SOC Analyst Home Lab
 
-**Progress: 16/30 days (53.33%)** | [Latest practical: Day 16](Day-16/)
+**Progress: 17/30 days (56.67%)** | [Latest practical: Day 17](Day-17/)
 
 ## Project Overview
 
@@ -191,6 +191,10 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - CIM network field normalization
 - Event types and tags configuration
 - Network Traffic data model validation using tstats
+- Windows authentication monitoring (Event IDs 4624 and 4625)
+- Failed-logon threshold detection and time-window aggregation
+- Failure-to-success correlation using streamstats
+- Interactive, Service and CachedInteractive logon classification
 
 #### Practical Results
 
@@ -227,6 +231,56 @@ the current lab search context. Full CIM compliance,
 global sharing, Endpoint mapping and data model
 acceleration were not validated.
 
+## Day 17 - Windows Authentication Monitoring
+
+**Status:** Completed
+
+### Practical Activities
+
+- Windows Security Event ID 4624 and 4625 monitoring.
+- Raw XML field extraction using rex.
+- Successful and failed authentication investigation.
+- Five-minute failed logon aggregation.
+- Threshold-based detection engineering.
+- Failed-to-successful authentication correlation.
+- Interactive, Network, Service and CachedInteractive logon analysis.
+- SOC investigation documentation and interview preparation.
+
+### Key Results
+
+| Metric | Result |
+|---|---|
+| Successful Logons | 208 |
+| Failed Logons | 4 |
+| Total Authentication Events | 212 |
+| Overall Failure Rate | 1.89% |
+| Interactive Failure Rate | 25% |
+| Correlated Successful Logon | 1 |
+| Last Failure to Success | 20.440 Seconds |
+| Lab Severity | Medium |
+| Potential MITRE ATT&CK | T1110.001 - Password Guessing |
+
+### Skills Developed
+
+Splunk SPL, Windows Security Logs, XML Field Extraction,
+Authentication Monitoring, Detection Engineering,
+Event Correlation, SOC Investigation and Incident Reporting.
+
+### Project Resources
+
+- [Day 17 Documentation](Day-17/README.md)
+- [SPL Queries](Day-17/SPL/Day17-Authentication-Monitoring.spl)
+- [Investigation Report](Day-17/Notes/Day17-Investigation-Report.md)
+- [Interview Questions](Day-17/Notes/Day17-Interview-QA.md)
+- [Evidence Screenshots](Day-17/Screenshots/)
+
+### Investigation Outcome
+
+Successfully detected four failed local interactive logons
+followed by a successful authentication.
+
+Detection validated. Account compromise is not confirmed.
+
 ## Repository Structure
 
 ```text
@@ -262,6 +316,12 @@ Splunk-SOC-Analyst-Lab/
 │
 ├── Day-16/
 │   ├── Config/
+│   ├── Notes/
+│   ├── Screenshots/
+│   └── SPL/
+│
+├── Day-17/
+│   ├── README.md
 │   ├── Notes/
 │   ├── Screenshots/
 │   └── SPL/
@@ -337,9 +397,10 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | Day 14 | PowerShell Script Block Logging and SOC Detection | Completed |
 | Day 15 | SPL Statistics and Charts Practice | Completed |
 | [Day 16](Day-16/) | Parsing, Field Extraction and CIM | Completed |
-| Day 17–30 | Upcoming SOC Lab Exercises | Planned |
+| [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
+| Day 18–30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 16/30 Days (53.33%)**
+**Current Progress: 17/30 Days (56.67%)**
 
 ## Author
 
@@ -355,57 +416,4 @@ This is an ongoing hands-on learning project. New configurations, investigations
 
 ## About
 
-30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Threat Detection
-
----
-
-## Day 17 - Windows Authentication Monitoring
-
-**Status:** Completed
-
-### Practical Activities
-
-- Windows Security Event ID 4624 and 4625 monitoring.
-- Raw XML field extraction using rex.
-- Successful and failed authentication investigation.
-- Five-minute failed logon aggregation.
-- Threshold-based detection engineering.
-- Failed-to-successful authentication correlation.
-- Interactive, Network, Service and CachedInteractive logon analysis.
-- SOC investigation documentation and interview preparation.
-
-### Key Results
-
-| Metric | Result |
-|---|---|
-| Successful Logons | 208 |
-| Failed Logons | 4 |
-| Total Authentication Events | 212 |
-| Overall Failure Rate | 1.89% |
-| Interactive Failure Rate | 25% |
-| Correlated Successful Logon | 1 |
-| Last Failure to Success | 20.440 Seconds |
-| Lab Severity | Medium |
-| Potential MITRE ATT&CK | T1110.001 - Password Guessing |
-
-### Technical Skills
-
-Splunk SPL, Windows Security Logs, XML Field Extraction,
-Authentication Monitoring, Detection Engineering,
-Event Correlation, SOC Investigation and Incident Reporting.
-
-### Project Resources
-
-- [Day 17 Documentation](Day-17/README.md)
-- [SPL Queries](Day-17/SPL/Day17-Authentication-Monitoring.spl)
-- [Investigation Report](Day-17/Notes/Day17-Investigation-Report.md)
-- [Interview Questions](Day-17/Notes/Day17-Interview-QA.md)
-- [Evidence Screenshots](Day-17/Screenshots/)
-
-### Investigation Outcome
-
-Successfully detected four failed local interactive logons
-followed by a successful authentication.
-
-Detection validated. Account compromise is not confirmed.
-
+30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Authentication Monitoring | Threat Detection
