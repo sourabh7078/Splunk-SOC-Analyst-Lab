@@ -1,6 +1,6 @@
 # Splunk SOC Analyst Home Lab
 
-**Progress: 17/30 days (56.67%)** | [Latest practical: Day 17](Day-17/)
+**Progress: 18/30 days (60%)** | [Latest practical: Day 18](Day-17/)
 
 ## Project Overview
 
@@ -400,7 +400,7 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
 | Day 18–30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 17/30 Days (56.67%)**
+**Current Progress: 18/30 days (60%)**
 
 ## Author
 
