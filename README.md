@@ -274,150 +274,6 @@ Event Correlation, SOC Investigation and Incident Reporting.
 - [Interview Questions](Day-17/Notes/Day17-Interview-QA.md)
 - [Evidence Screenshots](Day-17/Screenshots/)
 
-### Investigation Outcome
-
-Successfully detected four failed local interactive logons
-followed by a successful authentication.
-
-Detection validated. Account compromise is not confirmed.
-
-## Repository Structure
-
-```text
-Splunk-SOC-Analyst-Lab/
-│
-├── Day-01/
-├── Day-02/
-├── Day-03/
-├── Day-04/
-├── Day-05/
-├── Day-06/
-├── Day-07/
-├── Day-08/
-├── Day-09/
-├── Day-10/
-├── Day-11/
-├── Day-12/
-├── Day-13/
-│   ├── README.md
-│   ├── SPL/
-│   └── Screenshots/
-│
-├── Day-14/
-│   ├── README.md
-│   ├── Config/
-│   ├── SPL/
-│   └── Evidence/
-│
-├── Day-15/
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-│
-├── Day-16/
-│   ├── Config/
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-│
-├── Day-17/
-│   ├── README.md
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-│
-├── Documentation/
-├── Screenshots/
-└── README.md
-```
-
-Each daily folder contains practical documentation, configuration files, SPL queries, and screenshot evidence of the lab exercises where applicable.
-
-## Tools and Technologies
-
-- Splunk Enterprise
-- Splunk Universal Forwarder
-- Splunk Deployment Server
-- Search Processing Language (SPL)
-- Ubuntu Server 24.04
-- Windows 11
-- Windows Server 2025
-- Kali Linux
-- VMware Workstation Pro
-- Linux systemd journal
-- Windows Event Logs
-- PowerShell
-- Sysmon
-- Splunk Common Information Model (CIM)
-- Regular expressions and XML field extraction
-- Git and GitHub
-
-## Key Learning Outcomes
-
-- SIEM installation and administration
-- Universal Forwarder deployment and verification
-- Multi-source log ingestion
-- Splunk configuration management and precedence
-- Configuration troubleshooting using btool
-- Windows and Linux event analysis
-- Authentication and failed-logon monitoring
-- SPL-based security investigations
-- Deployment Server and Server Class management
-- Deployment app creation and distribution
-- Forwarder connectivity troubleshooting
-- Receiver failure simulation and recovery
-- Backup verification and system health monitoring
-- Sysmon onboarding and endpoint activity monitoring
-- PowerShell Script Block Logging and Event ID 4104 analysis
-- Suspicious PowerShell keyword hunting
-- Controlled SOC detection testing
-- SPL statistics and time-based visualizations
-- Search-time field extraction using EXTRACT and REPORT
-- Field aliases, calculated fields and event boundary checks
-- CIM network field normalization, event types and tags
-- Network Traffic data model validation using tstats
-
-## Project Status
-
-| Day | Topic | Status |
-|---|---|---|
-| Day 01 | Splunk Enterprise Installation | Completed |
-| Day 02 | Multi-Source Log Ingestion | Completed |
-| Day 03 | Windows Event Log Analysis | Completed |
-| Day 04 | Multi-Platform Log Onboarding | Completed |
-| Day 05 | Configuration Files and Precedence | Completed |
-| Day 06 | Configuration Inspection | Completed |
-| Day 07 | Field Extraction and Authentication Analysis | Completed |
-| Day 08 | Universal Forwarder Configuration | Completed |
-| Day 09 | Deployment Server and Forwarder Management | Completed |
-| Day 10 | Monitoring, Backup and Maintenance | Completed |
-| Day 11 | Windows Event Onboarding and Logon Monitoring | Completed |
-| Day 12 | Linux Log Onboarding | Completed |
-| Day 13 | Sysmon Onboarding and Monitoring | Completed |
-| Day 14 | PowerShell Script Block Logging and SOC Detection | Completed |
-| Day 15 | SPL Statistics and Charts Practice | Completed |
-| [Day 16](Day-16/) | Parsing, Field Extraction and CIM | Completed |
-| [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
-| Day 18–30 | Upcoming SOC Lab Exercises | Planned |
-
-**Current Progress: 18/30 days (60%)**
-
-## Author
-
-**Sourabh Kumar Saw**
-
-Cyber Security Analyst | SOC Analyst | VAPT
-
-GitHub: https://github.com/sourabh7078
-
-Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
-
-This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.
-
-## About
-
-30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Authentication Monitoring | Threat Detection
-
 ## Day 18 - Brute Force and Password Spraying Detection
 
 **Status:** Completed - 18 December 2026
@@ -483,4 +339,164 @@ has not been independently verified.
 - [Incident Response Playbook](Day-18/Notes/Incident-Response-Playbook.md)
 - [Interview Questions and Answers](Day-18/Notes/Interview-QA.md)
 - [Evidence Screenshots](Day-18/Screenshots/)
+
+### Investigation Outcome
+
+Successfully detected four failed local interactive logons
+followed by a successful authentication.
+
+Detection validated. Account compromise is not confirmed.
+
+## Repository Structure
+
+```text
+Splunk-SOC-Analyst-Lab/
+│
+├── Day-01/
+├── Day-02/
+├── Day-03/
+├── Day-04/
+├── Day-05/
+├── Day-06/
+├── Day-07/
+├── Day-08/
+├── Day-09/
+├── Day-10/
+├── Day-11/
+├── Day-12/
+├── Day-13/
+│   ├── README.md
+│   ├── SPL/
+│   └── Screenshots/
+│
+├── Day-14/
+│   ├── README.md
+│   ├── Config/
+│   ├── SPL/
+│   └── Evidence/
+│
+├── Day-15/
+│   ├── Notes/
+│   ├── Screenshots/
+│   └── SPL/
+│
+├── Day-16/
+│   ├── Config/
+│   ├── Notes/
+│   ├── Screenshots/
+│   └── SPL/
+│
+├── Day-17/
+│   ├── README.md
+│   ├── Notes/
+│   ├── Screenshots/
+│   └── SPL/
+│
+├── Day-18/
+│   ├── README.md
+│   ├── Notes/
+│   ├── Screenshots/
+│   └── SPL/
+├── Documentation/
+├── Screenshots/
+└── README.md
+```
+
+Each daily folder contains practical documentation, configuration files, SPL queries, and screenshot evidence of the lab exercises where applicable.
+
+## Tools and Technologies
+
+- Splunk Enterprise
+- Splunk Universal Forwarder
+- Splunk Deployment Server
+- Search Processing Language (SPL)
+- Ubuntu Server 24.04
+- Windows 11
+- Windows Server 2025
+- Kali Linux
+- VMware Workstation Pro
+- Linux systemd journal
+- Windows Event Logs
+- PowerShell
+- Sysmon
+- Splunk Common Information Model (CIM)
+- Regular expressions and XML field extraction
+- Git and GitHub
+
+## Key Learning Outcomes
+
+- SIEM installation and administration
+- Universal Forwarder deployment and verification
+- Multi-source log ingestion
+- Splunk configuration management and precedence
+- Configuration troubleshooting using btool
+- Windows and Linux event analysis
+- Authentication and failed-logon monitoring
+- SPL-based security investigations
+- Deployment Server and Server Class management
+- Deployment app creation and distribution
+- Forwarder connectivity troubleshooting
+- Receiver failure simulation and recovery
+- Backup verification and system health monitoring
+- Sysmon onboarding and endpoint activity monitoring
+- PowerShell Script Block Logging and Event ID 4104 analysis
+- Suspicious PowerShell keyword hunting
+- Controlled SOC detection testing
+- SPL statistics and time-based visualizations
+- Search-time field extraction using EXTRACT and REPORT
+- Field aliases, calculated fields and event boundary checks
+- CIM network field normalization, event types and tags
+- Network Traffic data model validation using tstats
+
+## Project Status
+
+| Day | Topic | Status |
+|---|---|---|
+| [Day 01](Day-01/) | Splunk Enterprise Installation | Completed |
+| [Day 02](Day-02/) | Multi-Source Log Ingestion | Completed |
+| [Day 03](Day-03/) | Windows Event Log Analysis | Completed |
+| [Day 04](Day-04/) | Multi-Platform Log Onboarding | Completed |
+| [Day 05](Day-05/) | Configuration Files and Precedence | Completed |
+| [Day 06](Day-06/) | Configuration Inspection | Completed |
+| [Day 07](Day-07/) | Field Extraction and Authentication Analysis | Completed |
+| [Day 08](Day-08/) | Universal Forwarder Configuration | Completed |
+| [Day 09](Day-09/) | Deployment Server and Forwarder Management | Completed |
+| [Day 10](Day-10/) | Monitoring, Backup and Maintenance | Completed |
+| [Day 11](Day-11/) | Windows Event Onboarding and Logon Monitoring | Completed |
+| [Day 12](Day-12/) | Linux Log Onboarding | Completed |
+| [Day 13](Day-13/) | Sysmon Onboarding and Monitoring | Completed |
+| [Day 14](Day-14/) | PowerShell Script Block Logging and SOC Detection | Completed |
+| [Day 15](Day-15/) | SPL Statistics and Charts Practice | Completed |
+| [Day 16](Day-16/) | Parsing, Field Extraction and CIM | Completed |
+| [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
+| [Day 18](Day-18/) | Brute Force and Password Spraying Detection | Completed |
+| Day 19-30 | Upcoming SOC Lab Exercises | Planned |
+
+**Current Progress: 18/30 Days (60%)**
+
+![Progress](https://img.shields.io/badge/Progress-60%25-brightgreen)
+![Completed](https://img.shields.io/badge/Completed-18%2F30-blue)
+![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+
+**Latest Practical:** Day 18 - Brute Force and Password Spraying Detection
+
+**Last Updated:** 18 December 2026
+
+**Current Progress: 18/30 days (60%)**
+
+## Author
+
+**Sourabh Kumar Saw**
+
+Cyber Security Analyst | SOC Analyst | VAPT
+
+GitHub: https://github.com/sourabh7078
+
+Project Repository: https://github.com/sourabh7078/Splunk-SOC-Analyst-Lab
+
+This is an ongoing hands-on learning project. New configurations, investigations, documentation, and practical evidence will be added daily.
+
+## About
+
+30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Authentication Monitoring | Threat Detection
 
