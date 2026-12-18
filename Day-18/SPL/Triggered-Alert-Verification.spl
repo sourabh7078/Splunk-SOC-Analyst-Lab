@@ -1,0 +1,3 @@
+﻿| rest splunk_server=local /services/alerts/fired_alerts
+| search title="TEST - Synthetic Brute Force Alert"
+| table title triggered_alert_count

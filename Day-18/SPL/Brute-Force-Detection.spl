@@ -1,0 +1,15 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security" earliest=-24h latest=now
+| rex field=_raw "<EventID[^>]*>(?<SecurityEventID>\d+)</EventID>"
+| where SecurityEventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<user>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<src_ip>[^<]*)</Data>"
+| eval user=lower(user)
+| eval src_ip=if(isnull(src_ip) OR src_ip="" OR src_ip="-","unknown",src_ip)
+| eval user=if(isnull(user) OR user="","unknown",user)
+| rename host AS dest_host
+| bin _time span=5m
+| stats count AS failed_attempts by _time src_ip user dest_host
+| where failed_attempts>=10
+| eval severity=if(failed_attempts>=20,"High","Medium")
+| eval detection="Potential Brute Force"
+| eval mitre_id="T1110.001"

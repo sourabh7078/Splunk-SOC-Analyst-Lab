@@ -1,0 +1,12 @@
+﻿| makeresults count=25
+| streamstats count AS attempt
+| eval src_ip="192.0.2.10"
+| eval user="soc_test"
+| eval dest_host="LAB_TEST"
+| eval data_type="SIMULATED"
+| stats count AS failed_attempts by src_ip user dest_host data_type
+| where failed_attempts>=10
+| eval severity=if(failed_attempts>=20,"High","Medium")
+| eval detection="Synthetic Brute Force Alert Test"
+| eval mitre_id="T1110.001"
+| eval response="Test only - No containment required"

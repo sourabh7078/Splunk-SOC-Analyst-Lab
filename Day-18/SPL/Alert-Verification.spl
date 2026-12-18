@@ -1,0 +1,4 @@
+﻿| rest splunk_server=local /servicesNS/-/-/saved/searches
+| search title="SOC - Windows Brute Force Detection" OR title="TEST - Synthetic Brute Force Alert"
+| eval alert_status=if(disabled=0,"Enabled","Disabled")
+| table title alert_status disabled is_scheduled cron_schedule alert.track

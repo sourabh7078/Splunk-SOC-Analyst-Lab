@@ -417,3 +417,70 @@ This is an ongoing hands-on learning project. New configurations, investigations
 ## About
 
 30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Authentication Monitoring | Threat Detection
+
+## Day 18 - Brute Force and Password Spraying Detection
+
+**Status:** Completed - 18 December 2026
+
+### Practical Activities
+
+- Windows authentication log analysis (4624 and 4625)
+- Raw XML field extraction using SPL rex
+- Brute force detection (One-to-One)
+- Password spraying detection (One-to-Many)
+- Distributed brute force detection (Many-to-One)
+- Seven-day authentication baseline and threshold tuning
+- False-positive analysis
+- Scheduled Splunk alert configuration
+- REST API and scheduler verification
+- Positive synthetic alert firing
+- Temporary alert cleanup
+
+### Detection Results
+
+| Detection | Result | Severity |
+|---|---|---|
+| Brute Force | 12 synthetic failures | Medium |
+| Brute Force | 25 synthetic failures | High |
+| Password Spraying | 6 unique synthetic users | High |
+| Distributed Brute Force | 6 sources and 12 synthetic failures | High |
+
+### Key Achievements
+
+- Analyzed 14 failed logons across seven days.
+- Established initial authentication detection thresholds.
+- Configured automated brute force monitoring every five minutes.
+- Verified successful scheduler execution.
+- Confirmed positive synthetic alert firing.
+- Disabled temporary test alert using Splunk REST API.
+- Documented 9 SPL searches and 23 evidence screenshots.
+- Prepared an incident response playbook and 20 interview Q&As.
+
+### MITRE ATT&CK
+
+- T1110 - Brute Force
+- T1110.001 - Password Guessing
+- T1110.003 - Password Spraying
+
+### Final Alert Status
+
+- SOC Windows Brute Force Detection: Enabled
+- Temporary Synthetic Test Alert: Disabled
+
+### Limitations
+
+Positive detection tests used synthetic telemetry.
+Thresholds remain provisional lab settings.
+Positive end-to-end firing of the original Windows alert
+has not been independently verified.
+
+### Project Resources
+
+- [Day 18 Documentation](Day-18/README.md)
+- [SPL Detection Queries](Day-18/SPL/)
+- [Alert Configuration](Day-18/Config/Alert-Configuration.md)
+- [Practical Result Note](Day-18/Notes/Day18-Result-Note.md)
+- [Incident Response Playbook](Day-18/Notes/Incident-Response-Playbook.md)
+- [Interview Questions and Answers](Day-18/Notes/Interview-QA.md)
+- [Evidence Screenshots](Day-18/Screenshots/)
+

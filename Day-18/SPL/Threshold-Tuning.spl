@@ -1,0 +1,14 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security" earliest=-7d latest=now
+| rex field=_raw "<EventID[^>]*>(?<SecurityEventID>\d+)</EventID>"
+| where SecurityEventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<user>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<src_ip>[^<]*)</Data>"
+| eval user=lower(user)
+| eval src_ip=if(isnull(src_ip) OR src_ip="" OR src_ip="-","unknown",src_ip)
+| eval user=if(isnull(user) OR user="","unknown",user)
+| rename host AS dest_host
+| bin _time span=5m
+| stats count AS failed_attempts by _time src_ip user dest_host
+| stats sum(failed_attempts) AS total_failures avg(failed_attempts) AS avg_failures max(failed_attempts) AS max_failures perc95(failed_attempts) AS p95_failures count AS active_windows by src_ip user dest_host
+| eval avg_failures=round(avg_failures,2)
+| sort - total_failures

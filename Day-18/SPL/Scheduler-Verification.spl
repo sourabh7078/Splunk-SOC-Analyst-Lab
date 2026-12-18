@@ -1,0 +1,4 @@
+﻿index=_internal sourcetype=scheduler earliest=-24h latest=now
+(savedsearch_name="SOC - Windows Brute Force Detection" OR savedsearch_name="TEST - Synthetic Brute Force Alert")
+| table _time savedsearch_name status result_count alert_actions run_time sid
+| sort - _time
