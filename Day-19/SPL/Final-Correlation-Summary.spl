@@ -1,0 +1,33 @@
+﻿index=soc_lab host="DESKTOP-BK0PE44"
+(source="*Sysmon*" OR source="*Security*" OR source="*PowerShell*")
+| rex field=_raw "<EventID[^>]*>(?<ExtractedEventID>\d+)</EventID>"
+| eval EventID=coalesce(EventCode,EventID,ExtractedEventID)
+| where (EventID=1 AND like(source,"%Sysmon%"))
+    OR (EventID=4688 AND like(source,"%Security%"))
+    OR (EventID=4104 AND like(source,"%PowerShell%"))
+| rex field=_raw "<Data Name=['\"]ProcessId['\"]>(?<SysmonPID>\d+)</Data>"
+| rex field=_raw "<Data Name=['\"]NewProcessId['\"]>(?<SecurityPID>[^<]+)</Data>"
+| rex field=_raw "<Execution[^>]*ProcessID=['\"](?<PowerShellPID>\d+)"
+| rex field=_raw "<Data Name=['\"]CommandLine['\"]>(?<CommandLineText>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]ScriptBlockText['\"]>(?<ScriptText>[\s\S]*?)</Data>"
+| eval PID=case(
+    EventID=1,tonumber(SysmonPID),
+    EventID=4688,tonumber(replace(SecurityPID,"^0x",""),16),
+    EventID=4104,tonumber(PowerShellPID)
+)
+| where isnotnull(PID)
+| eval Evidence=coalesce(CommandLineText,ScriptText)
+| where like(Evidence,"%DAY19_PARENT_CHILD_TEST%")
+    OR like(Evidence,"%DAY19_ENCODED_TEST%")
+    OR like(Evidence,"%EncodedCommand%")
+| stats count as TotalEvents
+    dc(EventID) as UniqueEventTypes
+    values(EventID) as EventIDs
+    values(Evidence) as Evidence
+    min(_time) as FirstSeen
+    max(_time) as LastSeen
+    by host PID
+| where UniqueEventTypes=3
+| eval DurationSeconds=round(LastSeen-FirstSeen,3)
+| sort - FirstSeen
+| convert ctime(FirstSeen) ctime(LastSeen)

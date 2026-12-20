@@ -1,0 +1,11 @@
+﻿index=soc_lab source="*Sysmon*"
+| rex field=_raw "<EventID[^>]*>(?<ExtractedEventID>\d+)</EventID>"
+| eval EventID=coalesce(EventCode,EventID,ExtractedEventID)
+| search EventID=1
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<ChildProcess>[^<]+)</Data>"
+| rex field=_raw "<Data Name=['\"]ParentImage['\"]>(?<ParentProcess>[^<]+)</Data>"
+| rex field=_raw "<Data Name=['\"]CommandLine['\"]>(?<ProcessCommandLine>[^<]*)</Data>"
+| where match(ChildProcess,"(?i)(powershell|pwsh)\.exe$")
+| where match(ParentProcess,"(?i)cmd\.exe$")
+| table _time host ParentProcess ChildProcess ProcessCommandLine
+| sort - _time

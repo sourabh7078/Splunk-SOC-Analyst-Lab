@@ -1,6 +1,6 @@
 # Splunk SOC Analyst Home Lab
 
-**Progress: 18/30 days (60%)** | [Latest practical: Day 18](Day-17/)
+**Progress: 19/30 days (63.33%)** | [Latest practical: Day 19](Day-19/)
 
 ## Project Overview
 
@@ -34,53 +34,53 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 
 ## Daily Lab Progress
 
-### Day 01 – Splunk Enterprise Installation
+### Day 01 ΓÇô Splunk Enterprise Installation
 - Installed Splunk Enterprise on Ubuntu Server.
 - Configured Splunk Web.
 - Created the `soc_lab` index.
 - Verified initial lab connectivity.
 
-### Day 02 – Multi-Source Log Ingestion
+### Day 02 ΓÇô Multi-Source Log Ingestion
 - Configured Ubuntu authentication and system logs.
 - Enabled Splunk receiving port 9997.
 - Installed Splunk Universal Forwarder on Windows 11.
 - Collected Windows Security, System, and Application events.
 - Verified Windows Event IDs 4624, 4625, and 4688.
 
-### Day 03 – Windows Event Log Analysis
+### Day 03 ΓÇô Windows Event Log Analysis
 - Analyzed Windows Security, System, and Application logs.
 - Investigated Windows authentication events.
 - Explored Event IDs and important security fields.
 - Practiced SPL searches for event analysis.
 
-### Day 04 – Multi-Platform Log Onboarding
+### Day 04 ΓÇô Multi-Platform Log Onboarding
 - Installed Universal Forwarder on Windows Server 2025.
 - Integrated Kali Linux with Splunk.
 - Configured Kali systemd journal log collection.
 - Verified multi-platform event ingestion.
 
-### Day 05 – Splunk Configuration Files and Precedence
+### Day 05 ΓÇô Splunk Configuration Files and Precedence
 - Explored Splunk configuration directories.
 - Studied inputs.conf, outputs.conf, props.conf, transforms.conf, server.conf, and indexes.conf.
 - Learned configuration precedence.
 - Practiced configuration inspection using btool.
 - Created configuration backups.
 
-### Day 06 – Splunk Configuration Inspection
+### Day 06 ΓÇô Splunk Configuration Inspection
 - Verified Splunk TCP receiving port 9997.
 - Inspected the splunktcp://9997 input stanza.
 - Used btool --debug to identify configuration sources.
 - Inspected props.conf settings.
 - Practiced Splunk configuration validation.
 
-### Day 07 – Field Extraction and Authentication Analysis
+### Day 07 ΓÇô Field Extraction and Authentication Analysis
 - Analyzed Windows failed authentication events.
 - Investigated Kali Linux authentication logs.
 - Practiced SPL searches and field extraction.
 - Compared authentication activity across platforms.
 - Investigated failed logon activity and source IP information.
 
-### Day 08 – Windows Universal Forwarder Configuration and Verification
+### Day 08 ΓÇô Windows Universal Forwarder Configuration and Verification
 - Verified Splunk Universal Forwarder 10.6.2.5 on Windows 11 and Windows Server 2025.
 - Checked the SplunkForwarder service status and active forwarding destination.
 - Reviewed inputs.conf for Windows Security, System, and Application Event Logs.
@@ -90,7 +90,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Practiced SPL event ID extraction and event count analysis.
 - Reviewed Event IDs 4799, 7036, and 1014.
 
-### Day 09 – Splunk Deployment Server and Forwarder Management
+### Day 09 ΓÇô Splunk Deployment Server and Forwarder Management
 - Enabled Splunk Deployment Server on Ubuntu Server.
 - Configured Windows Universal Forwarder to communicate with the Deployment Server on port 8089.
 - Verified deployment client phone-home connectivity.
@@ -105,7 +105,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Restored the correct receiver 192.168.170.135:9997.
 - Confirmed successful forwarding recovery.
 
-### Day 10 – Splunk Monitoring, Backup and Maintenance
+### Day 10 ΓÇô Splunk Monitoring, Backup and Maintenance
 - Enabled and reviewed Forwarder Monitoring in Splunk Monitoring Console.
 - Monitored Universal Forwarder connectivity and outgoing data rate.
 - Reviewed Splunk License Usage and ingestion statistics.
@@ -117,7 +117,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Troubleshot Kali Linux journal log collection.
 - Verified recent Kali events and active forwarding connection to Splunk Receiver on port 9997.
 
-### Day 11 – Windows Event Onboarding and Logon Monitoring
+### Day 11 ΓÇô Windows Event Onboarding and Logon Monitoring
 - Verified Windows Security and System event ingestion from Windows 11 and Windows Server 2025.
 - Analyzed Windows authentication events using Event IDs 4624 (Successful Logon) and 4625 (Failed Logon).
 - Reviewed logon audit policy using auditpol.
@@ -127,7 +127,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Created SPL searches for Security events, System events, login monitoring, and failed-logon investigation.
 - Documented investigation results and captured lab screenshots.
 
-### Day 12 – Linux Log Onboarding
+### Day 12 ΓÇô Linux Log Onboarding
 - Configured Linux log collection from Kali Linux.
 - Forwarded Linux system and authentication logs to Splunk.
 - Verified Linux event ingestion in the soc_lab index.
@@ -135,7 +135,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Validated Linux host, source, sourcetype, and event counts.
 - Documented Linux log onboarding and captured evidence.
 
-### Day 13 – Sysmon Onboarding and Monitoring
+### Day 13 ΓÇô Sysmon Onboarding and Monitoring
 - Installed and configured Sysmon 15.22 on Windows 11.
 - Created a custom Sysmon XML configuration (schema 4.91).
 - Enabled network connection and targeted registry monitoring.
@@ -146,7 +146,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 - Observed zero Event ID 255 events during the post-change 30-minute validation window.
 - Captured screenshots and documented configuration and investigation evidence.
 
-### Day 14 – PowerShell Script Block Logging and SOC Detection
+### Day 14 ΓÇô PowerShell Script Block Logging and SOC Detection
 - Configured Windows PowerShell Operational event collection through Splunk Universal Forwarder.
 - Verified PowerShell Operational log ingestion into the `soc_lab` index.
 - Analyzed PowerShell Event ID 4104 (Script Block Logging).
@@ -160,7 +160,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 
 **Day-14 observation:** The selected suspicious keyword search returned zero matching events in the tested search window. This result does not establish that the endpoint is malware-free.
 
-### Day 15 – SPL Statistics and Charts Practice
+### Day 15 ΓÇô SPL Statistics and Charts Practice
 - Practiced SPL statistical commands: `stats`, `top`, and `rare`.
 - Used statistical functions such as `count`, `dc()`, and `values()`.
 - Applied `eval` and `case` for event classification.
@@ -174,7 +174,7 @@ This project simulates a multi-platform SOC environment using Windows 11, Window
 
 **Day-15 observation:** Two Event ID 4625 events were identified for the HACKER account on DESKTOP-BK0PE44. The source IP was 127.0.0.1, indicating local logon activity in this test. No external attack or compromise was established.
 
-### Day 16 – Parsing, Field Extraction and CIM
+### Day 16 ΓÇô Parsing, Field Extraction and CIM
 
 **Status: Completed**
 
@@ -347,59 +347,99 @@ followed by a successful authentication.
 
 Detection validated. Account compromise is not confirmed.
 
+## Day 19 — PowerShell & Process Detection
+
+**Status:** Completed
+
+### Activities Performed
+- PowerShell Operational log monitoring.
+- Script Block Logging (Event ID 4104) verification.
+- Windows Security process creation (Event ID 4688) monitoring.
+- Sysmon process creation (Event ID 1) analysis.
+- Raw XML field extraction using SPL.
+- Encoded PowerShell command detection.
+- Suspicious parent-child process relationship hunting.
+- Multi-source process correlation using normalized PIDs.
+- SOC investigation and incident classification.
+
+### Detection Results
+
+| Metric | Result |
+|---|---:|
+| PowerShell 4104 Events | 297 |
+| Security 4688 Events | 2,763 |
+| Sysmon Process Events | 2,480 |
+| Exported Process Records | 364 |
+| Filtered Detection Records | 16 |
+| Fully Correlated Processes | 3 |
+| SPL Queries | 9 |
+| Evidence Screenshots | 16 |
+
+### MITRE ATT&CK Coverage
+- T1059.001 — PowerShell
+- T1059.003 — Windows Command Shell
+- T1027 — Obfuscated Files or Information
+
+### Key Achievement
+Successfully correlated Sysmon Event ID 1, Windows Security Event ID 4688, and PowerShell Event ID 4104 to validate encoded PowerShell execution and parent-child process relationships.
+
+All tests were performed using benign markers in an authorized lab environment.
+
+**Project Files:** [Day 19 — PowerShell & Process Detection](./Day-19)
+
 ## Repository Structure
 
 ```text
 Splunk-SOC-Analyst-Lab/
-│
-├── Day-01/
-├── Day-02/
-├── Day-03/
-├── Day-04/
-├── Day-05/
-├── Day-06/
-├── Day-07/
-├── Day-08/
-├── Day-09/
-├── Day-10/
-├── Day-11/
-├── Day-12/
-├── Day-13/
-│   ├── README.md
-│   ├── SPL/
-│   └── Screenshots/
-│
-├── Day-14/
-│   ├── README.md
-│   ├── Config/
-│   ├── SPL/
-│   └── Evidence/
-│
-├── Day-15/
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-│
-├── Day-16/
-│   ├── Config/
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-│
-├── Day-17/
-│   ├── README.md
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-│
-├── Day-18/
-│   ├── README.md
-│   ├── Notes/
-│   ├── Screenshots/
-│   └── SPL/
-├── Documentation/
-├── Screenshots/
-└── README.md
+Γöé
+Γö£ΓöÇΓöÇ Day-01/
+Γö£ΓöÇΓöÇ Day-02/
+Γö£ΓöÇΓöÇ Day-03/
+Γö£ΓöÇΓöÇ Day-04/
+Γö£ΓöÇΓöÇ Day-05/
+Γö£ΓöÇΓöÇ Day-06/
+Γö£ΓöÇΓöÇ Day-07/
+Γö£ΓöÇΓöÇ Day-08/
+Γö£ΓöÇΓöÇ Day-09/
+Γö£ΓöÇΓöÇ Day-10/
+Γö£ΓöÇΓöÇ Day-11/
+Γö£ΓöÇΓöÇ Day-12/
+Γö£ΓöÇΓöÇ Day-13/
+Γöé   Γö£ΓöÇΓöÇ README.md
+Γöé   Γö£ΓöÇΓöÇ SPL/
+Γöé   ΓööΓöÇΓöÇ Screenshots/
+Γöé
+Γö£ΓöÇΓöÇ Day-14/
+Γöé   Γö£ΓöÇΓöÇ README.md
+Γöé   Γö£ΓöÇΓöÇ Config/
+Γöé   Γö£ΓöÇΓöÇ SPL/
+Γöé   ΓööΓöÇΓöÇ Evidence/
+Γöé
+Γö£ΓöÇΓöÇ Day-15/
+Γöé   Γö£ΓöÇΓöÇ Notes/
+Γöé   Γö£ΓöÇΓöÇ Screenshots/
+Γöé   ΓööΓöÇΓöÇ SPL/
+Γöé
+Γö£ΓöÇΓöÇ Day-16/
+Γöé   Γö£ΓöÇΓöÇ Config/
+Γöé   Γö£ΓöÇΓöÇ Notes/
+Γöé   Γö£ΓöÇΓöÇ Screenshots/
+Γöé   ΓööΓöÇΓöÇ SPL/
+Γöé
+Γö£ΓöÇΓöÇ Day-17/
+Γöé   Γö£ΓöÇΓöÇ README.md
+Γöé   Γö£ΓöÇΓöÇ Notes/
+Γöé   Γö£ΓöÇΓöÇ Screenshots/
+Γöé   ΓööΓöÇΓöÇ SPL/
+Γöé
+Γö£ΓöÇΓöÇ Day-18/
+Γöé   Γö£ΓöÇΓöÇ README.md
+Γöé   Γö£ΓöÇΓöÇ Notes/
+Γöé   Γö£ΓöÇΓöÇ Screenshots/
+Γöé   ΓööΓöÇΓöÇ SPL/
+Γö£ΓöÇΓöÇ Documentation/
+Γö£ΓöÇΓöÇ Screenshots/
+ΓööΓöÇΓöÇ README.md
 ```
 
 Each daily folder contains practical documentation, configuration files, SPL queries, and screenshot evidence of the lab exercises where applicable.
@@ -470,19 +510,20 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | [Day 16](Day-16/) | Parsing, Field Extraction and CIM | Completed |
 | [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
 | [Day 18](Day-18/) | Brute Force and Password Spraying Detection | Completed |
-| Day 19-30 | Upcoming SOC Lab Exercises | Planned |
+| [Day 19](Day-19/) | PowerShell & Process Detection | Completed |
+| Day 20-30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 18/30 Days (60%)**
+**Current Progress: 19/30 days (63.33%)**
 
-![Progress](https://img.shields.io/badge/Progress-60%25-brightgreen)
-![Completed](https://img.shields.io/badge/Completed-18%2F30-blue)
+![Progress](https://img.shields.io/badge/Progress-63%25-brightgreen)
+![Completed](https://img.shields.io/badge/Completed-19%2F30-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 
-**Latest Practical:** Day 18 - Brute Force and Password Spraying Detection
+**Latest Practical:** Day 19 - PowerShell and Process Detection
 
-**Last Updated:** 18 December 2026
+**Last Updated:** 20 December 2026
 
-**Current Progress: 18/30 days (60%)**
+**Current Progress: 19/30 days (63.33%)**
 
 ## Author
 
@@ -499,4 +540,3 @@ This is an ongoing hands-on learning project. New configurations, investigations
 ## About
 
 30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Authentication Monitoring | Threat Detection
-

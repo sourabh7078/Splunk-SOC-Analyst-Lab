@@ -1,0 +1,5 @@
+﻿index=soc_lab source="*Security*"
+| rex field=_raw "<EventID[^>]*>(?<ExtractedEventID>\d+)</EventID>"
+| eval EventID=coalesce(EventCode,EventID,ExtractedEventID)
+| search EventID=4688
+| stats count by host EventID

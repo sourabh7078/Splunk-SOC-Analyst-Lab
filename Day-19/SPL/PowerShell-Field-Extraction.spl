@@ -1,0 +1,7 @@
+﻿index=soc_lab source="*PowerShell*"
+| rex field=_raw "<EventID[^>]*>(?<ExtractedEventID>\d+)</EventID>"
+| eval EventID=coalesce(EventCode,EventID,ExtractedEventID)
+| rex field=_raw "<Data Name=['\"]ScriptBlockText['\"]>(?<ScriptBlockText>[\s\S]*?)</Data>"
+| search EventID=4104
+| table _time host EventID ScriptBlockText
+| sort - _time
