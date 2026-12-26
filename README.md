@@ -1,6 +1,6 @@
-﻿# Splunk SOC Analyst Home Lab
+# Splunk SOC Analyst Home Lab
 
-**Progress: 19/30 days (63.33%)** | [Latest practical: Day 19](Day-19/)
+**Progress: 20/30 core lab days (66.67%)** | [Latest practical: Day 20](Day-20/)
 
 ## Project Overview
 
@@ -402,18 +402,51 @@ Encoded commands and unusual parent processes are investigation indicators, not 
 - [Evidence Screenshots](Day-19/Screenshots/)
 - [CSV Evidence](Day-19/Evidence/)
 
-### Day 20 - Network Activity & Correlation
+## Day 20 — Network Activity & Correlation
 
-- Sysmon Event ID 1 and 3 correlation
-- ProcessGuid-based network investigation
-- Windows and Linux network telemetry
-- Outbound traffic and destination analysis
-- Six validated dashboard SPL searches
-- PID reuse and telemetry gap investigation
-- 30 evidence screenshots
-- 13 SPL queries
+**Status:** Core Lab Completed — 26 December 2026
 
-[View Day 20 Project](Day-20/)
+### Practical Activities
+
+- Analyzed Sysmon Event IDs 1 and 3 using search-time XML field extraction.
+- Correlated process creation and network connections using hostname and ProcessGuid.
+- Validated controlled Windows and Kali Linux connectivity tests.
+- Identified PID reuse and investigated unmatched process creation records.
+- Validated six dashboard searches for outbound events, destination IPs, ports, processes, protocols and activity over time.
+- Reviewed Linux journal and syslog network-related records.
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| Latest outbound event search | 14,684 |
+| TCP events | 4,868 |
+| UDP events | 9,772 |
+| Unmatched ProcessGuid groups | 40 |
+| Linux network-related keyword matches | 290 |
+| SPL queries | 13 |
+| Evidence screenshots | 30 |
+| Markdown documents | 6 |
+
+Counts reflect separate search snapshots, not a synchronized dataset.
+
+### Investigation Outcome
+
+Validated PowerShell process-to-network correlation for controlled TCP connections to the lab Splunk server. PID reuse demonstrated why hostname and ProcessGuid are preferable to PID alone. No confirmed compromise was established.
+
+### Limitations
+
+Combined dashboard deployment, CSV exports and bucket health investigation remain pending. Linux keyword matches do not establish complete per-process network visibility. A missing event is not proof that activity did not occur.
+
+### Project Resources
+
+- [Day 20 Documentation](Day-20/README.md)
+- [SPL Queries](Day-20/SPL/)
+- [Result Note](Day-20/Notes/Day20-Result-Note.md)
+- [Investigation Report](Day-20/Notes/Investigation-Report.md)
+- [Interview Q&A](Day-20/Notes/Interview-QA.md)
+- [Data Gaps and Limitations](Day-20/Notes/Data-Gaps-and-Limitations.md)
+- [Evidence Screenshots](Day-20/Screenshots/)
 
 ## Repository Structure
 
@@ -470,9 +503,7 @@ Splunk-SOC-Analyst-Lab/
 |   |-- README.md
 |   |-- Notes/
 |   |-- SPL/
-|   |-- Screenshots/
-|   |-- Evidence/
-|   `-- Dashboard/
+|   `-- Screenshots/
 |-- Documentation/
 |-- Screenshots/
 `-- README.md
@@ -527,6 +558,9 @@ Each daily folder contains practical documentation, configuration files, SPL que
 - Encoded PowerShell and parent-child process detection
 - Multi-source process correlation across Sysmon, Security and PowerShell logs
 
+- ProcessGuid-based network correlation and PID reuse investigation
+- Outbound network monitoring and telemetry gap analysis
+
 ## Project Status
 
 | Day | Topic | Status |
@@ -550,18 +584,18 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
 | [Day 18](Day-18/) | Brute Force and Password Spraying Detection | Completed |
 | [Day 19](Day-19/) | PowerShell & Process Detection | Completed |
-| [Day 20](Day-19/) | Network Activity & Correlation | Core Lab Completed |
+| [Day 20](Day-20/) | Network Activity & Correlation | Core Lab Completed |
 | Day 21-30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 19/30 days (63.33%)**
+**Current Progress: 20/30 core lab days (66.67%)**
 
-![Progress](https://img.shields.io/badge/Progress-63%25-brightgreen)
-![Completed](https://img.shields.io/badge/Completed-19%2F30-blue)
+![Progress](https://img.shields.io/badge/Progress-67%25-brightgreen)
+![Completed](https://img.shields.io/badge/Core%20Labs-20%2F30-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 
-**Latest Practical:** Day 19 - PowerShell and Process Detection
+**Latest Practical:** Day 20 - Network Activity & Correlation
 
-**Last Updated:** 20 December 2026
+**Last Updated:** 26 December 2026
 
 ## Author
 
