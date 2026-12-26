@@ -1,6 +1,6 @@
-# Splunk SOC Analyst Home Lab
+﻿# Splunk SOC Analyst Home Lab
 
-**Progress: 20/30 core lab days (66.67%)** | [Latest practical: Day 20](Day-20/)
+**Progress: 21/30 core lab days (70%)** | [Latest practical: Day 21](Day-21/)
 
 ## Project Overview
 
@@ -448,6 +448,101 @@ Combined dashboard deployment, CSV exports and bucket health investigation remai
 - [Data Gaps and Limitations](Day-20/Notes/Data-Gaps-and-Limitations.md)
 - [Evidence Screenshots](Day-20/Screenshots/)
 
+## Day 21 - Alerting & SOC Triage
+
+**Status:** Core Lab Completed - 26 December 2026
+
+### Practical Activities
+
+- Validated Windows Security Event ID 4625.
+- Resolved missing event fields using raw XML extraction.
+- Configured scheduled Windows authentication alerts.
+- Implemented a five-minute detection window.
+- Configured ten-minute alert throttling.
+- Verified saved search configuration using REST API.
+- Validated scheduler execution and live alert firing.
+- Correlated failed logins followed by successful authentication.
+- Verified private alert visibility using a non-admin account.
+- Developed a SOC triage and incident investigation playbook.
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| Scheduler executions observed | 7 |
+| Successful executions | 7 |
+| Observed execution success rate | 100% |
+| Triggered alerts | 2 |
+| Failed-login threshold | 3 |
+| Detection window | 5 minutes |
+| Throttle configuration | 10 minutes |
+| Failure-to-success correlations | 1 |
+| Prior failed logins | 4 |
+| SPL queries | 9 |
+| Markdown documents | 6 |
+| Evidence screenshots | 27 |
+| CSV evidence files | 2 |
+| Total project files | 44 |
+
+### Alert Configuration
+
+| Setting | Value |
+|---|---|
+| Alert | SOC - Multiple Failed Login Attempts |
+| Cron | */5 * * * * |
+| Earliest | -5m@m |
+| Latest | @m |
+| Threshold | 3 failed attempts |
+| Severity | Medium |
+| Trigger mode | Once (Digest) |
+| Suppression period | 10 minutes |
+| Action | Add to Triggered Alerts |
+
+### Investigation Outcome
+
+Successfully validated a scheduled Windows authentication
+alert using a five-minute detection window.
+
+Four failed local interactive logons were followed by
+successful authentication within the correlation window.
+
+The last failure-to-success interval was 14.525 seconds.
+
+The source IP was a loopback address. Account compromise
+was not established.
+
+### MITRE ATT&CK Candidate Mapping
+
+- T1110 - Brute Force
+- T1110.001 - Password Guessing
+
+### Skills Developed
+
+Scheduled Alerting, Detection Engineering, SPL,
+REST API Verification, Authentication Correlation,
+SOC Triage, RBAC and Incident Documentation.
+
+### Limitations
+
+- Actual duplicate suppression behavior remains unverified.
+- Email notification was not tested.
+- Threshold 3 was retained for the validated lab rule.
+- Proposed threshold 5 was not tested.
+- RBAC testing used the default non-admin user role.
+- Custom SOC Analyst role testing remains pending.
+
+### Project Resources
+
+- [Day 21 Documentation](Day-21/README.md)
+- [SPL Detection Queries](Day-21/SPL/)
+- [Alert Configuration](Day-21/Notes/Alert-Configuration.md)
+- [SOC Triage Playbook](Day-21/Notes/SOC-Triage-Playbook.md)
+- [Incident Report](Day-21/Notes/Incident-Report.md)
+- [Interview Q&A](Day-21/Notes/Interview-QA.md)
+- [Result Note](Day-21/Notes/Day21-Result-Note.md)
+- [Evidence Screenshots](Day-21/Screenshots/)
+- [CSV Evidence](Day-21/Evidence/)
+
 ## Repository Structure
 
 ```text
@@ -504,6 +599,12 @@ Splunk-SOC-Analyst-Lab/
 |   |-- Notes/
 |   |-- SPL/
 |   `-- Screenshots/
+|-- Day-21/
+|   |-- README.md
+|   |-- Notes/
+|   |-- SPL/
+|   |-- Screenshots/
+|   `-- Evidence/
 |-- Documentation/
 |-- Screenshots/
 `-- README.md
@@ -561,6 +662,11 @@ Each daily folder contains practical documentation, configuration files, SPL que
 - ProcessGuid-based network correlation and PID reuse investigation
 - Outbound network monitoring and telemetry gap analysis
 
+- Scheduled Windows authentication alerting
+- REST API and scheduler execution verification
+- Failure-to-success authentication correlation
+- SOC alert triage and private alert access verification
+
 ## Project Status
 
 | Day | Topic | Status |
@@ -585,15 +691,16 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | [Day 18](Day-18/) | Brute Force and Password Spraying Detection | Completed |
 | [Day 19](Day-19/) | PowerShell & Process Detection | Completed |
 | [Day 20](Day-20/) | Network Activity & Correlation | Core Lab Completed |
-| Day 21-30 | Upcoming SOC Lab Exercises | Planned |
+| [Day 21](Day-21/) | Alerting & SOC Triage | Core Lab Completed |
+| Day 22-30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 20/30 core lab days (66.67%)**
+**Current Progress: 21/30 core lab days (70%)**
 
-![Progress](https://img.shields.io/badge/Progress-67%25-brightgreen)
-![Completed](https://img.shields.io/badge/Core%20Labs-20%2F30-blue)
+![Progress](https://img.shields.io/badge/Progress-70%25-brightgreen)
+![Completed](https://img.shields.io/badge/Core%20Labs-21%2F30-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 
-**Latest Practical:** Day 20 - Network Activity & Correlation
+**Latest Practical:** Day 21 - Alerting & SOC Triage
 
 **Last Updated:** 26 December 2026
 
@@ -612,3 +719,4 @@ This is an ongoing hands-on learning project. New configurations, investigations
 ## About
 
 30-Day Splunk SOC Analyst Home Lab | SIEM | Windows Event Logs | Linux Log Monitoring | Sysmon | PowerShell | CIM | Authentication Monitoring | Threat Detection
+

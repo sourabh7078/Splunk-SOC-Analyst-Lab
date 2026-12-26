@@ -1,0 +1,15 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security" earliest=-24h
+| rex field=_raw "<EventID[^>]*>(?<EventID_Extracted>\d+)</EventID>"
+| where EventID_Extracted="4624" OR EventID_Extracted="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<TargetUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| where isnotnull(TargetUser) AND isnotnull(SourceIP)
+| eval failure=if(EventID_Extracted="4625",1,0)
+| sort 0 _time
+| streamstats time_window=5m current=t
+    sum(failure) as prior_failures
+    by host TargetUser SourceIP
+| where EventID_Extracted="4624" AND prior_failures>=3
+| eval severity="High"
+| eval detection="Multiple Failed Logins Followed by Success"
+| table _time host TargetUser SourceIP prior_failures severity detection

@@ -1,0 +1,3 @@
+﻿| rest /servicesNS/admin/search/saved/searches
+| search title="SOC - Multiple Failed Login Attempts"
+| table title disabled is_scheduled cron_schedule dispatch.earliest_time dispatch.latest_time alert.suppress alert.suppress.period alert.track

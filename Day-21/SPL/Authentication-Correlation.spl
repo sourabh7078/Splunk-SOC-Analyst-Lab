@@ -1,0 +1,10 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security" earliest=-24h
+| rex field=_raw "<EventID[^>]*>(?<EventID_Extracted>\d+)</EventID>"
+| where EventID_Extracted="4624" OR EventID_Extracted="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<TargetUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<LoginType>[^<]*)</Data>"
+| search TargetUser="HACKER"
+| eval Result=if(EventID_Extracted="4625","Failed","Success")
+| table _time host TargetUser SourceIP LoginType Result
+| sort _time

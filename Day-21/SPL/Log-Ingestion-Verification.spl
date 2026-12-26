@@ -1,0 +1,4 @@
+﻿index=soc_lab earliest=-24h
+| stats count latest(_time) as LastEvent by host sourcetype
+| convert ctime(LastEvent)
+| sort - count

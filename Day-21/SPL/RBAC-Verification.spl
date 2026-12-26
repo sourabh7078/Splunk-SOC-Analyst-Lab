@@ -1,0 +1,3 @@
+﻿| rest /servicesNS/-/search/saved/searches
+| search title="SOC - Multiple Failed Login Attempts"
+| table title eai:acl.owner eai:acl.sharing eai:acl.perms.read eai:acl.perms.write

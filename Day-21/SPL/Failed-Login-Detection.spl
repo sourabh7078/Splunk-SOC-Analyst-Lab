@@ -1,0 +1,8 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security" earliest=-24h
+| rex field=_raw "<EventID[^>]*>(?<EventID_Extracted>\d+)</EventID>"
+| where EventID_Extracted="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<TargetUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<LoginType>[^<]*)</Data>"
+| table _time host EventID_Extracted TargetUser SourceIP LoginType
+| sort - _time

@@ -1,0 +1,18 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<EventID_Extracted>\d+)</EventID>"
+| where EventID_Extracted="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<TargetUser>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<SourceIP>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<LoginType>[^<]*)</Data>"
+| eval TargetUser=coalesce(TargetUser,"unknown")
+| eval SourceIP=coalesce(SourceIP,"unknown")
+| stats count as failed_attempts
+    values(LoginType) as logon_types
+    min(_time) as first_seen
+    max(_time) as last_seen
+    by host TargetUser SourceIP
+| where failed_attempts >= 3
+| convert ctime(first_seen) ctime(last_seen)
+| eval severity="Medium"
+| eval alert_name="Multiple Failed Login Attempts"
+| sort - failed_attempts

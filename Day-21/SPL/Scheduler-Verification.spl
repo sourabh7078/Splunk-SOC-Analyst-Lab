@@ -1,0 +1,4 @@
+﻿index=_internal sourcetype=scheduler earliest=-60m
+savedsearch_name="SOC - Multiple Failed Login Attempts"
+| table _time status result_count alert_actions suppressed sid
+| sort - _time
