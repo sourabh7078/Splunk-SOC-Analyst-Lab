@@ -1,0 +1,21 @@
+﻿index=soc_lab source="*Sysmon*" (EventCode=1 OR EventCode=3)
+| rex field=_raw "<Data Name=['\"]ProcessGuid['\"]>(?<ProcGUID>[^<]+)"
+| rex field=_raw "<Data Name=['\"]ProcessId['\"]>(?<ProcPID>[^<]+)"
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<ProcImage>[^<]+)"
+| rex field=_raw "<Data Name=['\"]User['\"]>(?<ProcUser>[^<]+)"
+| rex field=_raw "<Data Name=['\"]ParentImage['\"]>(?<ParentImage>[^<]+)"
+| rex field=_raw "<Data Name=['\"]CommandLine['\"]>(?<CommandLine>[^<]+)"
+| rex field=_raw "<Data Name=['\"]SourceIp['\"]>(?<SrcIP>[^<]+)"
+| rex field=_raw "<Data Name=['\"]DestinationIp['\"]>(?<DestIP>[^<]+)"
+| rex field=_raw "<Data Name=['\"]DestinationPort['\"]>(?<DestPort>[^<]+)"
+| rex field=_raw "<Data Name=['\"]Protocol['\"]>(?<Protocol>[^<]+)"
+| where isnotnull(ProcGUID)
+| eval ProcGUID=lower(ProcGUID)
+| eval ProcessTime=if(EventCode=1,_time,null())
+| eval NetworkTime=if(EventCode=3,_time,null())
+| eval Connection=if(EventCode=3,SrcIP." -> ".DestIP.":".DestPort." / ".Protocol,null())
+| stats values(EventCode) as EventIDs values(ProcPID) as PID values(ProcImage) as Process values(ProcUser) as User values(ParentImage) as ParentProcess values(CommandLine) as CommandLine values(Connection) as NetworkConnections min(ProcessTime) as ProcessStart min(NetworkTime) as FirstConnection count(eval(EventCode=1)) as ProcessEvents count(eval(EventCode=3)) as NetworkEvents by host ProcGUID
+| where ProcessEvents>0 AND NetworkEvents>0
+| eval DelaySeconds=round(FirstConnection-ProcessStart,3)
+| convert ctime(ProcessStart) ctime(FirstConnection)
+| sort - NetworkEvents

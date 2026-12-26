@@ -1,0 +1,6 @@
+﻿index=soc_lab
+(sourcetype="kali:journal" OR sourcetype=syslog OR sourcetype=linux_secure)
+("connection" OR "network" OR "TCP" OR "UDP" OR "DHCP" OR "UFW")
+| table _time host sourcetype _raw
+| sort 0 - _time
+| head 100

@@ -1,0 +1,4 @@
+﻿index=soc_lab
+(EventCode=1 OR EventCode=3 OR EventCode=22 OR EventCode=4688 OR EventCode=5156 OR EventCode=5157)
+| stats count by host sourcetype EventCode
+| sort - count

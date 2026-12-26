@@ -1,0 +1,13 @@
+﻿index=soc_lab source="*Sysmon*" EventCode=3
+| rex field=_raw "<Data Name=['\"]User['\"]>(?<NetUser>[^<]+)"
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<NetImage>[^<]+)"
+| rex field=_raw "<Data Name=['\"]ProcessId['\"]>(?<NetPID>[^<]+)"
+| rex field=_raw "<Data Name=['\"]ProcessGuid['\"]>(?<NetGUID>[^<]+)"
+| rex field=_raw "<Data Name=['\"]SourceIp['\"]>(?<SrcIP>[^<]+)"
+| rex field=_raw "<Data Name=['\"]SourcePort['\"]>(?<SrcPort>[^<]+)"
+| rex field=_raw "<Data Name=['\"]DestinationIp['\"]>(?<DestIP>[^<]+)"
+| rex field=_raw "<Data Name=['\"]DestinationPort['\"]>(?<DestPort>[^<]+)"
+| rex field=_raw "<Data Name=['\"]Protocol['\"]>(?<NetProtocol>[^<]+)"
+| rex field=_raw "<Data Name=['\"]Initiated['\"]>(?<Direction>[^<]+)"
+| table _time host NetUser NetImage NetPID NetGUID SrcIP SrcPort DestIP DestPort NetProtocol Direction
+| sort 0 - _time

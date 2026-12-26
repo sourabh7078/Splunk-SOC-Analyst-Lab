@@ -1,4 +1,4 @@
-# Splunk SOC Analyst Home Lab
+﻿# Splunk SOC Analyst Home Lab
 
 **Progress: 19/30 days (63.33%)** | [Latest practical: Day 19](Day-19/)
 
@@ -402,6 +402,19 @@ Encoded commands and unusual parent processes are investigation indicators, not 
 - [Evidence Screenshots](Day-19/Screenshots/)
 - [CSV Evidence](Day-19/Evidence/)
 
+### Day 20 - Network Activity & Correlation
+
+- Sysmon Event ID 1 and 3 correlation
+- ProcessGuid-based network investigation
+- Windows and Linux network telemetry
+- Outbound traffic and destination analysis
+- Six validated dashboard SPL searches
+- PID reuse and telemetry gap investigation
+- 30 evidence screenshots
+- 13 SPL queries
+
+[View Day 20 Project](Day-20/)
+
 ## Repository Structure
 
 ```text
@@ -453,6 +466,13 @@ Splunk-SOC-Analyst-Lab/
 |   |-- SPL/
 |   |-- Screenshots/
 |   `-- Evidence/
+|-- Day-20/
+|   |-- README.md
+|   |-- Notes/
+|   |-- SPL/
+|   |-- Screenshots/
+|   |-- Evidence/
+|   `-- Dashboard/
 |-- Documentation/
 |-- Screenshots/
 `-- README.md
@@ -530,7 +550,8 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | [Day 17](Day-17/) | Windows Authentication Monitoring | Completed |
 | [Day 18](Day-18/) | Brute Force and Password Spraying Detection | Completed |
 | [Day 19](Day-19/) | PowerShell & Process Detection | Completed |
-| Day 20-30 | Upcoming SOC Lab Exercises | Planned |
+| [Day 20](Day-19/) | Network Activity & Correlation | Core Lab Completed |
+| Day 21-30 | Upcoming SOC Lab Exercises | Planned |
 
 **Current Progress: 19/30 days (63.33%)**
 

@@ -1,0 +1,8 @@
+﻿index=soc_lab source="*Sysmon*" (EventCode=1 OR EventCode=3)
+| rex field=_raw "<Data Name=['\"]ProcessGuid['\"]>(?<ProcGUID>[^<]+)"
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<ProcImage>[^<]+)"
+| where isnotnull(ProcGUID)
+| eval ProcGUID=lower(ProcGUID)
+| stats values(ProcImage) as Process count(eval(EventCode=1)) as ProcessEvents count(eval(EventCode=3)) as NetworkEvents by host ProcGUID
+| where NetworkEvents>0 AND ProcessEvents=0
+| sort - NetworkEvents
