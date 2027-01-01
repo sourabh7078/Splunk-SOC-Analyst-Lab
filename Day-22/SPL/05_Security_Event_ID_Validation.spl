@@ -1,0 +1,4 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<ExtractedEventID>[0-9]+)</EventID>"
+| stats count by ExtractedEventID
+| sort - count

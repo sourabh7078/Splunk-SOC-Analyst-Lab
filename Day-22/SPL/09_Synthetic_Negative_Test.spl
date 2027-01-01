@@ -1,0 +1,13 @@
+﻿| makeresults count=4
+| eval host="LAB-TEST"
+| eval user="synthetic_test"
+| eval src_ip="127.0.0.1"
+| eval LogonType=2
+| bin _time span=5m
+| stats count as failed_attempts values(LogonType) as logon_types by _time host user src_ip
+| where failed_attempts >= 5
+| eval detection_id="DET-022-01"
+| eval severity="Medium"
+| eval mitre_technique="T1110"
+| eval test_type="Synthetic Negative Test"
+| table _time detection_id host user src_ip logon_types failed_attempts severity mitre_technique test_type

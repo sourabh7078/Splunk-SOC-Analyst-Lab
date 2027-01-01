@@ -1,0 +1,13 @@
+﻿index=soc_lab sourcetype="*Sysmon*" EventCode=1
+| rex field=_raw "<Data Name=['\"]Image['\"]>(?<Image>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]CommandLine['\"]>(?<CommandLine>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]User['\"]>(?<User>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]ParentImage['\"]>(?<ParentImage>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]ProcessGuid['\"]>(?<ProcessGuid>[^<]*)</Data>"
+| where match(Image,"(?i)(powershell|pwsh)[.]exe$")
+| where match(CommandLine,"(?i)-(encodedcommand|enc|ec|e)(\s|$)")
+| eval detection_id="DET-022-02"
+| eval severity="Medium"
+| eval mitre_technique="T1059.001"
+| table _time detection_id host User Image CommandLine ParentImage ProcessGuid severity mitre_technique
+| sort - _time

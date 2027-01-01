@@ -1,0 +1,16 @@
+﻿index=soc_lab sourcetype="XmlWinEventLog:Security"
+| rex field=_raw "<EventID[^>]*>(?<EventID>[0-9]+)</EventID>"
+| where EventID="4625"
+| rex field=_raw "<Data Name=['\"]TargetUserName['\"]>(?<TargetUserName>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]IpAddress['\"]>(?<IpAddress>[^<]*)</Data>"
+| rex field=_raw "<Data Name=['\"]LogonType['\"]>(?<LogonType>[^<]*)</Data>"
+| eval user=coalesce(TargetUserName,"unknown")
+| eval src_ip=coalesce(IpAddress,"unknown")
+| bin _time span=5m
+| stats count as failed_attempts values(LogonType) as logon_types by _time host user src_ip
+| where failed_attempts >= 5
+| eval detection_id="DET-022-01"
+| eval severity="Medium"
+| eval mitre_technique="T1110"
+| table _time detection_id host user src_ip logon_types failed_attempts severity mitre_technique
+| sort - _time
