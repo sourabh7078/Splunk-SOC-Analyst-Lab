@@ -1,6 +1,6 @@
-﻿# Splunk SOC Analyst Home Lab
+# Splunk SOC Analyst Home Lab
 
-**Progress: 21/30 core lab days (70%)** | [Latest practical: Day 21](Day-21/)
+**Progress: 22/30 core lab days (73.33%)** | [Latest practical: Day 22](Day-22/)
 
 ## Project Overview
 
@@ -543,6 +543,77 @@ SOC Triage, RBAC and Incident Documentation.
 - [Evidence Screenshots](Day-21/Screenshots/)
 - [CSV Evidence](Day-21/Evidence/)
 
+## Day 22 - Detection Engineering & MITRE ATT&CK
+
+**Status:** Core Lab Completed - 01 January 2027 (Validation Limitations Documented)
+
+### Practical Activities
+
+- Developed three SPL-based detections using Windows Security and Sysmon telemetry.
+- Recovered missing XML fields using search-time `rex` extraction.
+- Verified Windows failed-logon auditing and account lockout policy.
+- Matched newly generated Windows Event Record IDs in Splunk to verify forwarding.
+- Tested fixed five-minute authentication buckets and synthetic threshold logic.
+- Validated encoded PowerShell and system discovery process creation detections.
+- Documented prerequisites, false positives, blind spots, tuning and severity rationale.
+
+### Detection Coverage
+
+| Detection ID | Behavior | MITRE ATT&CK | Tactic | Severity | Validation |
+|---|---|---|---|---|---|
+| DET-022-01 | Potential Brute Force | T1110 (Candidate) | Credential Access | Medium | Real below-threshold and synthetic positive tests passed |
+| DET-022-02 | Encoded PowerShell | T1059.001 | Execution | Medium | Positive telemetry test passed |
+| DET-022-03 | System Information Discovery | T1082 | Discovery | Low | Positive telemetry test passed |
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| Real failed authentication events observed | 6 |
+| Real failed-logon bucket counts | 4 and 2 |
+| Synthetic positive threshold | 5 events; 1 result |
+| Synthetic negative threshold | 4 events; 0 results (user-reported) |
+| Encoded PowerShell matching events | 3 |
+| System discovery matching events | 3 |
+| Detection rules | 3 |
+| Supporting validation queries | 4 |
+| Synthetic unit tests | 2 |
+| Total SPL files | 9 |
+| Markdown documents | 7 |
+| Evidence screenshots | 15 |
+| Total Day 22 files | 31 |
+
+### Investigation Outcome
+
+Real failed authentication events were observed in two separate five-minute buckets, neither reaching the threshold of five. Synthetic testing validated the aggregation and threshold logic. Newly generated Windows Event Record IDs 394149 and 394150 were matched in Splunk.
+
+Sysmon telemetry identified three encoded PowerShell events and three system discovery events (two hostname.exe executions and one systeminfo.exe execution). Controlled lab activity supports behavior-based mapping, not a finding of malicious intent or compromise.
+
+### Skills Developed
+
+Detection Engineering, SPL, XML Field Extraction, MITRE ATT&CK Mapping, Synthetic Unit Testing, Threshold Analysis, Detection Tuning and Coverage Assessment.
+
+### Limitations
+
+- Real end-to-end positive brute-force threshold testing remains pending; T1110 is a candidate mapping.
+- The synthetic negative result was reported by the lab operator.
+- PowerShell and discovery negative controls remain pending.
+- Permanent automatic XML field extraction remains unresolved for the affected events.
+- Fixed time buckets can miss attempts spanning adjacent intervals.
+- Three selected techniques do not establish comprehensive MITRE ATT&CK coverage.
+
+### Project Resources
+
+- [Day 22 Documentation](Day-22/README.md)
+- [SPL Detection Queries](Day-22/SPL/)
+- [Detection Engineering Notes](Day-22/Notes/Detection_Engineering.md)
+- [Detection Rules](Day-22/Notes/Detection_Rules.md)
+- [MITRE ATT&CK Mapping](Day-22/Notes/MITRE_ATTCK_Mapping.md)
+- [Coverage and Blind Spots](Day-22/Notes/Coverage_and_Blind_Spots.md)
+- [Interview Q&A](Day-22/Notes/Interview_QA.md)
+- [Validation Results](Day-22/Evidence/Validation_Results.md)
+- [Evidence Screenshots](Day-22/Screenshots/)
+
 ## Repository Structure
 
 ```text
@@ -605,6 +676,12 @@ Splunk-SOC-Analyst-Lab/
 |   |-- SPL/
 |   |-- Screenshots/
 |   `-- Evidence/
+|-- Day-22/
+|   |-- README.md
+|   |-- Evidence/
+|   |-- Notes/
+|   |-- Screenshots/
+|   `-- SPL/
 |-- Documentation/
 |-- Screenshots/
 `-- README.md
@@ -630,6 +707,7 @@ Each daily folder contains practical documentation, configuration files, SPL que
 - Splunk Common Information Model (CIM)
 - Regular expressions and XML field extraction
 - Git and GitHub
+- MITRE ATT&CK
 
 ## Key Learning Outcomes
 
@@ -666,6 +744,9 @@ Each daily folder contains practical documentation, configuration files, SPL que
 - REST API and scheduler execution verification
 - Failure-to-success authentication correlation
 - SOC alert triage and private alert access verification
+- Behavior-based detection engineering and MITRE ATT&CK mapping
+- Synthetic positive and negative threshold testing
+- Detection severity, prerequisites, tuning and coverage gap analysis
 
 ## Project Status
 
@@ -692,17 +773,18 @@ Each daily folder contains practical documentation, configuration files, SPL que
 | [Day 19](Day-19/) | PowerShell & Process Detection | Completed |
 | [Day 20](Day-20/) | Network Activity & Correlation | Core Lab Completed |
 | [Day 21](Day-21/) | Alerting & SOC Triage | Core Lab Completed |
-| Day 22-30 | Upcoming SOC Lab Exercises | Planned |
+| [Day 22](Day-22/) | Detection Engineering & MITRE ATT&CK | Core Lab Completed (Validation Limitations Documented) |
+| Day 23-30 | Upcoming SOC Lab Exercises | Planned |
 
-**Current Progress: 21/30 core lab days (70%)**
+**Current Progress: 22/30 core lab days (73.33%)**
 
-![Progress](https://img.shields.io/badge/Progress-70%25-brightgreen)
-![Completed](https://img.shields.io/badge/Core%20Labs-21%2F30-blue)
+![Progress](https://img.shields.io/badge/Progress-73.33%25-brightgreen)
+![Completed](https://img.shields.io/badge/Core%20Labs-22%2F30-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
 
-**Latest Practical:** Day 21 - Alerting & SOC Triage
+**Latest Practical:** Day 22 - Detection Engineering & MITRE ATT&CK
 
-**Last Updated:** 26 December 2026
+**Last Updated:** 01 January 2027
 
 ## Author
 
